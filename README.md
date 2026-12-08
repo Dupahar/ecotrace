@@ -32,11 +32,11 @@ while a survey-driven digital twin shows planners which changes actually get mor
 
 <div align="center">
 
-<a href="docs/launch-video/EcoTrace_Launch_Video.mp4">
+<a href="https://dupahar.github.io/ecotrace/docs/launch-video/EcoTrace_Launch_Video.mp4">
   <img src="docs/assets/launch-teaser.gif" alt="EcoTrace launch video teaser" width="88%"/>
 </a>
 
-**[▶ Watch the full launch video](docs/launch-video/EcoTrace_Launch_Video.mp4)** · 2 min 10 s · 1080p
+**[▶ Watch the full launch video](https://dupahar.github.io/ecotrace/docs/launch-video/EcoTrace_Launch_Video.mp4)** · 2 min 10 s · 1080p · [download](docs/launch-video/EcoTrace_Launch_Video.mp4)
 
 </div>
 
