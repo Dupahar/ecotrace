@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Digital Twin PoC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="viz-root">
+  <header class="top">
+    <div>
+      <h1>EcoTrace <span class="muted">· E-waste collection Digital Twin</span></h1>
+      <p class="muted small" id="data-basis"></p>
+    </div>
+    <button type="button" id="theme" class="btn ghost" aria-label="Toggle light or dark theme">Theme</button>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>Proof of concept · early data.</strong>
+    Built on <span id="early-n"></span> survey responses (target <span id="early-target"></span>).
+    Simulation outputs compare scenarios under stated assumptions; they are not forecasts.
+    See the <em>Assumptions &amp; method</em> tab.
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="tab-survey">Survey insights</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-twin">Digital twin</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-compare">Compare scenarios</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-assumptions">Assumptions &amp; method</button>
+  </nav>
+
+  <main>
+    <section id="tab-survey" role="tabpanel"></section>
+
+    <section id="tab-twin" role="tabpanel" hidden>
+      <div class="twin">
+        <aside class="panel">
+          <h3>Scenario</h3>
+          <p class="sub">Presets</p>
+          <div id="presets" class="chips"></div>
+          <form id="controls" onsubmit="return false"></form>
+          <button type="button" id="save-scenario" class="btn primary">Save scenario for comparison</button>
+          <p id="save-status" class="sub" role="status"></p>
+        </aside>
+        <div id="twin-results">
+          <p class="sub" id="run-info"></p>
+          <div class="tiles" id="twin-tiles"></div>
+          <div class="grid two">
+            <section class="card">
+              <h3>Collection network (sample run)</h3>
+              <p class="sub">Each dot is a simulated household. Hover a dot for its survey-based profile.</p>
+              <div id="map" class="map"></div>
+              <div id="map-legend"></div>
+            </section>
+            <div class="stack">
+              <section class="card">
+                <h3>Where stored devices end up</h3>
+                <p class="sub">Mean across runs</p>
+                <div id="fate"></div>
+              </section>
+              <section class="card">
+                <h3>Households with devices that were not collected</h3>
+                <p class="sub">Mean households · whiskers = P5–P95 across runs</p>
+                <div id="why" class="chart"></div>
+              </section>
+            </div>
+          </div>
+          <section class="card">
+            <h3>Devices collected per day</h3>
+            <p class="sub">Mean across runs</p>
+            <div id="daily" class="chart"></div>
+          </section>
+          <section class="card" id="queue-card">
+            <h3>Doorstep requests waiting in queue</h3>
+            <p class="sub">End of each day, mean across runs</p>
+            <div id="queue" class="chart"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-compare" role="tabpanel" hidden>
+      <div class="toolbar">
+        <button type="button" id="add-presets" class="btn primary">Add the 5 preset scenarios</button>
+        <button type="button" id="export-csv" class="btn">Export CSV</button>
+        <button type="button" id="clear-scenarios" class="btn ghost">Clear all</button>
+      </div>
+      <div id="compare-body"></div>
+    </section>
+
+    <section id="tab-assumptions" role="tabpanel" hidden></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="sim.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

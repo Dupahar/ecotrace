@@ -1,0 +1,124 @@
+PROJECT SYNOPSIS
+
+EcoTrace: Integrating Consumer Behaviour and Reverse Logistics to Model E-Waste Circularity
+
+Nature of Study: Joint Interdisciplinary Research Project
+Participating Disciplines: Bachelor of Business Administration (BBA) and Bachelor of Technology (B.Tech)
+
+1. Introduction and Background
+
+The increasing consumption of electronic devices has contributed to a rapid rise in electronic waste (e-waste). A significant quantity of discarded electronic products remains stored in households due to consumer hoarding, privacy concerns, lack of awareness regarding residual product value, and inconvenience associated with disposal and recycling.
+
+Effective e-waste management requires more than collection infrastructure. It requires an understanding of consumer behaviour alongside an efficient reverse logistics system that facilitates the movement of discarded electronic products from consumers to appropriate collection and recycling channels.
+
+The project, EcoTrace, proposes an interdisciplinary approach that integrates consumer behaviour, logistics management, data analytics, and digital technology to understand and improve e-waste collection systems.
+
+2. Problem Statement
+
+Despite the growing importance of electronic waste management, several behavioural and operational barriers affect the effectiveness of e-waste collection.
+
+On the consumer side, concerns regarding personal data security, uncertainty about the resale or scrap value of electronic devices, and insufficient incentives discourage individuals from disposing of unused electronics.
+
+On the operational side, transportation distance, inconvenient collection points, waiting time, and limited accessibility of collection facilities create additional challenges.
+
+The project aims to investigate how these interconnected factors influence e-waste disposal decisions and collection efficiency.
+
+3. Objectives of the Study
+
+1. To examine consumer attitudes, perceptions, and behavioural barriers towards e-waste disposal and recycling.
+2. To understand the influence of data privacy concerns, residual value perceptions, and financial incentives on consumer participation.
+3. To analyse consumer preferences regarding e-waste collection channels, collection distances, and convenience.
+4. To identify logistical constraints affecting the efficiency of reverse logistics networks.
+5. To analyse the relationship between consumer behaviour and operational performance in e-waste collection.
+6. To explore the application of digital twin technology for simulating and optimising e-waste collection networks.
+7. To develop an interactive dashboard for evaluating different collection and incentive scenarios.
+
+4. Major Areas of Research
+
+A. Consumer Behaviour (Management/BBA Component)
+
+- Psychological barriers and data security concerns.
+- Consumer perceptions of the residual value of electronic products.
+- Consumer willingness to participate in recycling programmes.
+- Responsiveness to incentives such as instant cash payments, carbon credits, and discount vouchers.
+- Consumer preferences and disposal decision-making patterns.
+
+B. Logistics and Operations Management
+
+- Distance consumers are willing to travel to collection centres.
+- Preferences for doorstep collection, retail drop-off points, and municipal collection camps.
+- Waiting time and scheduling convenience.
+- Packaging and transportation requirements.
+- Operational factors influencing collection rates.
+
+5. Research Methodology
+
+The study follows an interdisciplinary, survey-based and data-driven research approach.
+
+Primary Data Collection:
+
+A structured questionnaire has been developed to collect information about consumer attitudes, electronic waste disposal habits, privacy concerns, incentive preferences, and collection-channel preferences.
+
+The proposed survey sample is a minimum of 250 respondents (N ≥ 250). The collected responses will be used to understand consumer behaviour and identify important logistical factors.
+
+Data Analysis:
+
+The BBA research team will undertake statistical and behavioural analysis to identify consumer preferences, decision-making patterns, incentive responsiveness, and logistical friction points.
+
+Technology and Simulation:
+
+The B.Tech team will work on digitising the survey data, developing structured data pipelines, and translating research findings into parameters for a Digital Twin simulation model.
+
+The proposed model will help simulate different collection scenarios and examine their potential effects on collection rates, transportation efficiency, and e-waste recovery.
+
+6. Division of Responsibilities
+
+Management (BBA) Students:
+
+- Questionnaire design and survey administration.
+- Primary data collection and organisation.
+- Consumer behaviour and statistical analysis.
+- Identification of operational and logistical constraints.
+- Development of behavioural assumptions and business parameters for the simulation.
+
+Technology (B.Tech) Students:
+
+- Development of digital data structures and backend pipelines.
+- Data integration and processing.
+- Development of the Digital Twin simulation model.
+- Creation of an interactive executive dashboard.
+- Visualisation of collection networks and scenario-based outcomes.
+
+7. Expected Outcomes
+
+The project aims to deliver:
+
+1. An understanding of consumer behaviour and barriers associated with e-waste disposal.
+2. Identification of effective consumer incentives and collection-channel preferences.
+3. Data-driven insights into reverse logistics and collection efficiency.
+4. A Digital Twin-based simulation framework for testing alternative collection strategies.
+5. An interactive dashboard to visualise network performance and predicted outcomes.
+6. Recommendations for improving e-waste collection, consumer participation, and resource circularity.
+
+The broader objective is to support a transition from conventional e-waste disposal practices towards a more efficient, consumer-responsive and circular electronic waste management system.
+
+8. Current Project Status and Progress
+
+Current Stage: Questionnaire Development Completed and Primary Data Collection Underway.
+
+The project has progressed from the conceptualisation stage to the primary research phase.
+
+- The project framework and major research areas have been identified.
+- The interdisciplinary roles of BBA and B.Tech students have been defined.
+- The structured questionnaire has been developed, covering consumer behaviour, disposal preferences, privacy concerns, incentive mechanisms, and reverse logistics factors.
+- Primary data collection through the questionnaire is currently underway.
+- The next phase will involve organising and analysing the collected responses to generate behavioural and operational insights.
+- These findings will subsequently be translated into structured parameters for the proposed Digital Twin model and interactive dashboard.
+
+9. Conclusion
+
+EcoTrace seeks to establish a connection between the human and operational dimensions of e-waste management. By combining management research with technological development, the project aims to demonstrate how consumer behaviour insights can inform reverse logistics planning and how digital simulation can support better collection decisions.
+
+The initiative represents an interdisciplinary effort to bring together management, technology, and sustainability towards a more efficient and circular e-waste ecosystem.
+
+Project Vision: Better Decisions. Smarter Logistics. A Cleaner Tomorrow.

@@ -1,0 +1,212 @@
+{
+ "anchors": [
+  {
+   "pin": "180001",
+   "weight": 21,
+   "lon": 74.8625505,
+   "lat": 32.7253656,
+   "label": "180001, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180004",
+   "weight": 7,
+   "lon": 74.8610186,
+   "lat": 32.7029947,
+   "label": "180004, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180020",
+   "weight": 4,
+   "lon": 74.8789824,
+   "lat": 32.6915949,
+   "label": "180020, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180006",
+   "weight": 4,
+   "lon": 74.8677287,
+   "lat": 32.7169996,
+   "label": "180006, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180002",
+   "weight": 4,
+   "lon": 74.8403252,
+   "lat": 32.7327826,
+   "label": "180002, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "182101",
+   "weight": 3,
+   "lon": 75.1351686,
+   "lat": 32.9253296,
+   "label": "182101, Udhampur, Udhampur district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180011",
+   "weight": 2,
+   "lon": 74.9015089,
+   "lat": 32.6773909,
+   "label": "180011, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "181132",
+   "weight": 2,
+   "lon": 74.85821,
+   "lat": 32.6382458,
+   "label": "181132, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180003",
+   "weight": 2,
+   "lon": 74.8500132,
+   "lat": 32.695183,
+   "label": "180003, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180005",
+   "weight": 2,
+   "lon": 74.8571988,
+   "lat": 32.7424869,
+   "label": "180005, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180015",
+   "weight": 1,
+   "lon": 74.8982427,
+   "lat": 32.6908777,
+   "label": "180015, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "181101",
+   "weight": 1,
+   "lon": 74.829273,
+   "lat": 32.7137167,
+   "label": "181101, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "181133",
+   "weight": 1,
+   "lon": 74.9185248,
+   "lat": 32.6363998,
+   "label": "181133, Samba, Samba district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180007",
+   "weight": 1,
+   "lon": 74.8499433,
+   "lat": 32.7654502,
+   "label": "180007, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180013",
+   "weight": 1,
+   "lon": 74.8358576,
+   "lat": 32.772357,
+   "label": "180013, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "181221",
+   "weight": 1,
+   "lon": 74.9131828,
+   "lat": 32.8102687,
+   "label": "181221, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  },
+  {
+   "pin": "180010",
+   "weight": 1,
+   "lon": 74.877936,
+   "lat": 32.6697465,
+   "label": "180010, Jammu, Jammu district, Jammu and Kashmir, India",
+   "source": "OpenStreetMap Nominatim"
+  }
+ ],
+ "excluded": [
+  {
+   "pin": "182121",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "1335",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "18002",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "18004",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "18003",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "Janipur",
+   "reason": "not found by geocoder"
+  },
+  {
+   "pin": "182222",
+   "reason": "85 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "182143",
+   "reason": "60 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "182203",
+   "reason": "100 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "249401",
+   "reason": "435 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "134114",
+   "reason": "289 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "305004",
+   "reason": "690 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "110051",
+   "reason": "504 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "190019",
+   "reason": "142 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "250002",
+   "reason": "493 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "302004",
+   "reason": "651 km from main cluster (limit 40 km)"
+  },
+  {
+   "pin": "303007",
+   "reason": "655 km from main cluster (limit 40 km)"
+  }
+ ],
+ "cluster_km": 40,
+ "provider": "OpenStreetMap Nominatim (pipeline)"
+}

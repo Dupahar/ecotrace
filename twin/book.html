@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Book an e-waste pickup</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header><b>EcoTrace</b> · Free e-waste pickup <span class="pill">pilot</span></header>
+  <main>
+    <section id="form-card" class="card">
+      <h1>Book a doorstep pickup</h1>
+      <p class="muted">Tap the map to mark your pickup point.</p>
+      <div id="map" class="map"></div>
+      <div class="row"><button type="button" id="locate" class="btn">Use my location</button><span id="loc-status" class="muted"></span></div>
+
+      <h2>What are you handing in?</h2>
+      <div id="devices" class="devices"></div>
+
+      <label class="field">Preferred time
+        <select id="slot"><option value="any">Any time</option><option value="morning">Morning (9–12)</option><option value="afternoon">Afternoon (12–15)</option><option value="evening">Evening (15–18)</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="dd"> I want certified data deletion for my devices</label>
+      <label class="field">Landmark / gate (optional)
+        <input id="note" maxlength="200" placeholder="e.g. blue gate opposite the park">
+      </label>
+      <p class="muted small">Please don’t enter names, phone numbers or other personal details. This pilot stores only your pickup point, device counts and the note above.</p>
+      <button type="button" id="submit" class="btn primary" disabled>Book pickup</button>
+      <p id="err" class="err" role="alert"></p>
+    </section>
+
+    <section id="status-card" class="card" hidden>
+      <h1>Booking <span id="bid"></span></h1>
+      <ol class="steps" id="steps">
+        <li data-s="pending">Booked</li><li data-s="assigned">Van assigned</li><li data-s="collected">Collected</li>
+      </ol>
+      <p id="status-text" class="big"></p>
+      <p class="muted small">This page updates live. Your booking is remembered on this device. To check it from another phone, keep this private link:</p>
+      <p class="small"><a id="share" href="#"></a></p>
+      <button type="button" id="again" class="btn">Book another pickup</button>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    const TYPES = ['Mobile phones', 'Laptops / Computers', 'Tablets', 'Televisions', 'Refrigerators / Washing machines',
+      'Chargers / Earphones / Cables', 'Batteries / Power banks', 'Other electronic appliances'];
+    const $ = id => document.getElementById(id);
+    const counts = {};
+    let point = null, marker = null;
+
+    // device steppers
+    for (const t of TYPES) {
+      counts[t] = 0;
+      const row = document.createElement('div'); row.className = 'dev';
+      const name = document.createElement('span'); name.textContent = t;
+      const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Fewer ' + t);
+      const n = document.createElement('output'); n.textContent = '0';
+      const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', 'More ' + t);
+      minus.onclick = () => { counts[t] = Math.max(0, counts[t] - 1); n.textContent = counts[t]; validate(); };
+      plus.onclick = () => { counts[t] = Math.min(50, counts[t] + 1); n.textContent = counts[t]; validate(); };
+      row.append(name, minus, n, plus); $('devices').appendChild(row);
+    }
+    function validate() { $('submit').disabled = !(point && Object.values(counts).some(v => v > 0)); }
+
+    // map centred on the service area (from the twin pipeline) if available
+    const map = new maplibregl.Map({ container: 'map', style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json', center: [78.9, 22.5], zoom: 4 });
+    fetch('data/anchors.json').then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.anchors || !j.anchors.length) return;
+      const lon = j.anchors.reduce((a, x) => a + x.lon, 0) / j.anchors.length, lat = j.anchors.reduce((a, x) => a + x.lat, 0) / j.anchors.length;
+      map.jumpTo({ center: [lon, lat], zoom: 12.5 });
+    }).catch(() => {});
+    function setPoint(lon, lat) {
+      point = { lon, lat };
+      if (!marker) marker = new maplibregl.Marker({ color: '#00a888' }).setLngLat([lon, lat]).addTo(map); else marker.setLngLat([lon, lat]);
+      $('loc-status').textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`; validate();
+    }
+    map.on('click', e => setPoint(e.lngLat.lng, e.lngLat.lat));
+    $('locate').onclick = () => {
+      if (!navigator.geolocation || !window.isSecureContext) { $('loc-status').textContent = 'Location needs a secure (https/localhost) page — tap the map instead.'; return; }
+      $('loc-status').textContent = 'Locating…';
+      navigator.geolocation.getCurrentPosition(p => { setPoint(p.coords.longitude, p.coords.latitude); map.flyTo({ center: [p.coords.longitude, p.coords.latitude], zoom: 16 }); },
+        e => { $('loc-status').textContent = 'Could not get location (' + e.message + '). Tap the map instead.'; }, { enableHighAccuracy: true, timeout: 10000 });
+    };
+
+    // submit
+    $('submit').onclick = async () => {
+      $('err').textContent = ''; $('submit').disabled = true;
+      const devices = {}; for (const [k, v] of Object.entries(counts)) if (v) devices[k] = v;
+      try {
+        const r = await fetch('/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat: point.lat, lon: point.lon, devices, dataDeletion: $('dd').checked, slot: $('slot').value, note: $('note').value }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || r.status);
+        saveBooking(j.id, j.token); showStatus(j);
+      } catch (e) { $('err').textContent = 'Booking failed: ' + e.message + '. Is the twin server running (python twin/server.py)?'; validate(); }
+    };
+
+    // live status — only for this resident's own booking (id + private token)
+    let es;
+    const saved = () => { try { return JSON.parse(localStorage.getItem('ecotrace-booking') || 'null'); } catch (e) { return null; } };
+    function saveBooking(id, token) { localStorage.setItem('ecotrace-booking', JSON.stringify({ id, token })); }
+    function showStatus(b) {
+      const me = saved();
+      $('form-card').hidden = true; $('status-card').hidden = false; $('bid').textContent = b.id;
+      if (me) { const url = `${location.origin}${location.pathname}#b=${me.id}&t=${me.token}`; $('share').href = url; $('share').textContent = url; }
+      const order = ['pending', 'assigned', 'collected'], idx = order.indexOf(b.status);
+      Array.from($('steps').children).forEach((li, i) => { li.classList.toggle('done', i <= idx); li.classList.toggle('now', i === idx); });
+      const n = Object.values(b.devices).reduce((a, v) => a + v, 0);
+      $('status-text').textContent = b.status === 'pending' ? `Waiting for a van · ${n} device(s)`
+        : b.status === 'assigned' ? `Van ${b.van} is on the way` : b.status === 'collected' ? 'Collected — thank you!' : 'This booking was cancelled.';
+      if (!es && me) {
+        es = new EventSource(`/api/public/stream?b=${encodeURIComponent(me.id)}&t=${encodeURIComponent(me.token)}`);
+        es.addEventListener('booking', ev => showStatus(JSON.parse(ev.data)));
+      }
+    }
+    $('again').onclick = () => { localStorage.removeItem('ecotrace-booking'); history.replaceState(null, '', location.pathname); location.reload(); };
+    const hash = new URLSearchParams(location.hash.slice(1));
+    if (hash.get('b') && hash.get('t')) saveBooking(hash.get('b'), hash.get('t'));
+    const me0 = saved();
+    if (me0) fetch(`/api/public/bookings/${encodeURIComponent(me0.id)}?t=${encodeURIComponent(me0.token)}`)
+      .then(r => r.ok ? r.json() : null).then(b => { if (b) showStatus(b); else localStorage.removeItem('ecotrace-booking'); }).catch(() => {});
+  })();
+  </script>
+</body>
+</html>

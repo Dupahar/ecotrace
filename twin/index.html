@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Live Digital Twin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script>
+    // Validated palette (dataviz validator, dark surface, all-pairs): 3 hues; unmet demand uses shape (hollow ring), not a 4th hue.
+    window.TWIN_COLORS = { door: '#338ced', drop: '#00a888', pending: '#e76624', idle: '#5e5e5e', none: '#2e2e2e', unmet: '#efefef' };
+  </script>
+</head>
+<body class="viz-root">
+  <header class="bar">
+    <div class="brand"><b>EcoTrace</b> <span>Live Digital Twin</span></div>
+    <div class="clock" aria-live="off"><span id="clock-day">Day 1</span><strong id="clock-time">00:00</strong><span id="clock-phase"></span></div>
+    <div class="transport">
+      <button id="play" class="btn icon" aria-label="Play">▶</button>
+      <div class="seg" role="radiogroup" aria-label="Simulation speed" id="speeds"></div>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button id="v2d" class="on" role="radio" aria-checked="true">2D</button>
+      <button id="v3d" role="radio" aria-checked="false">3D</button>
+      <button id="vcmp" role="radio" aria-checked="false" title="Run two scenarios side by side with the same households and random draws">A | B</button>
+    </div>
+    <button id="open-sens" class="btn ghost">Sensitivity</button>
+    <span id="live" class="live off" title="Connection to the booking server">● offline</span>
+    <span id="busy" class="busy" hidden>routing…</span>
+    <button id="open-settings" class="btn ghost">Keys &amp; settings</button>
+  </header>
+
+  <div class="layout">
+    <aside class="left" id="left">
+      <div class="tabs" id="scen-tabs" hidden>
+        <button id="tab-a" class="on">Scenario A</button><button id="tab-b">Scenario B</button>
+      </div>
+      <section>
+        <h3>Scenario <span id="scen-name"></span> <small>changes apply live</small></h3>
+        <label class="tog"><input type="checkbox" id="lv-doorstep"> Free doorstep pickup</label>
+        <label class="rng"><span>Pickup vans <output id="o-vans"></output></span><input type="range" id="lv-vans" min="1" max="8" step="1"></label>
+        <label class="tog"><input type="checkbox" id="lv-cash"> Instant cash / UPI</label>
+        <label class="tog"><input type="checkbox" id="lv-dataDeletion"> Certified data deletion</label>
+        <label class="tog"><input type="checkbox" id="lv-exchange"> Exchange offers / discounts</label>
+        <label class="tog"><input type="checkbox" id="lv-awareness"> Awareness campaign</label>
+      </section>
+      <section>
+        <h3>Network <span id="net-name"></span></h3>
+        <div class="row"><input type="number" id="k-centres" min="1" max="15" value="3" aria-label="Number of centres"><button class="btn" id="optimise">Optimise centre sites</button></div>
+        <button class="btn" id="add-centre" aria-pressed="false">＋ Add centre on map</button>
+        <p class="hint">Drag centres and the depot. Right-click a centre to remove it. Households that couldn’t reach a centre try again when one opens nearby.</p>
+        <label class="tog"><input type="checkbox" id="heat"> Heatmap of devices still at home (2D)</label>
+      </section>
+      <section>
+        <h3>Clock</h3>
+        <div class="seg wide" role="radiogroup" aria-label="Time mode">
+          <button id="mode-sim" class="on" role="radio" aria-checked="true">Simulated</button>
+          <button id="mode-live" role="radio" aria-checked="false" title="Run at real time from the current local time; real bookings arrive as they happen">Live clock</button>
+        </div>
+      </section>
+      <section>
+        <h3>Synthetic population</h3>
+        <div class="row">
+          <label class="mini">Households<select id="n-hh"><option>1000</option><option selected>3000</option><option>6000</option></select></label>
+          <label class="mini">Seed<input type="number" id="seed" value="42" min="1"></label>
+        </div>
+        <button class="btn" id="restart">Restart simulation</button>
+      </section>
+      <section>
+        <h3>Live link</h3>
+        <div id="live-panel" class="prov"></div>
+      </section>
+      <section>
+        <h3>Data provenance</h3>
+        <div id="provenance" class="prov"></div>
+      </section>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div id="map2d" class="view"><span class="view-tag" id="tag-a" hidden>A</span></div>
+      <div id="map2dB" class="view" hidden></div>
+      <div id="map3d" class="view" hidden></div>
+      <div id="legend" class="legend-box"></div>
+      <div id="float-pop" class="float-pop" hidden></div>
+      <div id="overlay" class="overlay"><div class="ov-card"><h2>EcoTrace Live Digital Twin</h2><p id="ov-text">Loading…</p><div class="bar-track"><div id="ov-bar"></div></div></div></div>
+      <div id="click-hint" class="click-hint" hidden></div>
+    </main>
+
+    <aside class="right">
+      <section class="kpis" id="kpis"></section>
+      <section class="card" id="cmp-card" hidden><h3>A vs B <small>same households &amp; random draws</small></h3><div id="cmp-table"></div></section>
+      <section class="card"><h3 id="ch1-title">Devices collected <small>cumulative</small></h3><div id="ch-devices" class="chart"></div><div id="lg-devices"></div></section>
+      <section class="card"><h3>Doorstep requests waiting</h3><div id="ch-queue" class="chart"></div><div id="lg-queue"></div></section>
+      <section class="card feed-card"><h3>Live event feed <small>click an event to fly there</small></h3><ol id="feed" class="feed"></ol></section>
+    </aside>
+  </div>
+
+  <dialog id="sens" class="wide-dialog">
+    <div class="dlg-head"><h2>Sensitivity analysis</h2><button class="btn ghost" id="sens-close" aria-label="Close">✕</button></div>
+    <p class="hint">Each assumption is set to a low and a high placeholder value while everything else stays at its default (same random draws), under scenario A’s current levers and network, over a 30-day horizon. Bars show how far the result moves. The <b>survey sampling</b> bar re-draws the <span id="sens-n"></span> survey responses with replacement (bootstrap) to show how much the small sample alone can move the result.</p>
+    <div class="row"><label class="mini">Metric<select id="sens-metric"></select></label><button class="btn primary" id="sens-run">Run analysis</button><span id="sens-status" class="hint"></span></div>
+    <div id="sens-chart"></div>
+    <div id="sens-legend"></div>
+    <details><summary>Table view</summary><div id="sens-table"></div></details>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>API keys &amp; data services</h2>
+      <p class="hint">Keys are saved in this browser only (localStorage). Use public, URL-restricted tokens. The twin works without keys, using free services.</p>
+      <label>Mapbox public token <input name="MAPBOX_TOKEN" autocomplete="off" spellcheck="false" placeholder="pk.…"></label>
+      <label>Cesium ion token <input name="CESIUM_ION_TOKEN" autocomplete="off" spellcheck="false" placeholder="eyJ…"></label>
+      <div class="grid3">
+        <label>Basemap<select name="basemap"><option value="auto">Auto</option><option value="mapbox">Mapbox</option><option value="carto">CARTO (no key)</option></select></label>
+        <label>Geocoder<select name="geocoder"><option value="auto">Auto</option><option value="mapbox">Mapbox</option><option value="nominatim">Nominatim (no key)</option><option value="off">Off (click map)</option></select></label>
+        <label>Road routing<select name="routing"><option value="auto">Auto</option><option value="mapbox">Mapbox</option><option value="osrm">OSRM demo (no key)</option><option value="straight">Straight lines</option></select></label>
+      </div>
+      <label>Cluster radius (km) <input name="clusterRadiusKm" type="number" min="5" max="300"></label>
+      <p class="hint">Privacy: if the pipeline’s anchors file is missing, survey PIN codes are sent to the chosen geocoder. Synthetic van stops and real booking locations are sent to the routing service. No other survey answers leave the browser.</p>
+      <div class="actions">
+        <a class="btn ghost" href="/logout">Sign out</a>
+        <button type="button" class="btn ghost" id="clear-cache">Clear cached geocodes &amp; routes</button>
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="save" class="btn primary" id="save-settings">Save &amp; reload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="../poc/dashboard/data.js"></script>
+  <script src="../poc/dashboard/charts.js"></script>
+  <script src="engine.js"></script>
+  <script src="sensitivity.js"></script>
+  <script src="services.js"></script>
+  <script src="view2d.js"></script>
+  <script src="view3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

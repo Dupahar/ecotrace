@@ -1,0 +1,296 @@
+{
+ "n": 76,
+ "tests": [
+  {
+   "name": "Familiarity vs willingness",
+   "groups": [
+    "Very/somewhat familiar",
+    "Heard little/not familiar"
+   ],
+   "outcome": "Definitely/probably yes",
+   "table": [
+    [
+     50,
+     6
+    ],
+    [
+     16,
+     4
+    ]
+   ],
+   "share_a": 0.8928571428571429,
+   "share_b": 0.8,
+   "n_a": 56,
+   "n_b": 20,
+   "fisher_odds_ratio": 2.0833333333333335,
+   "fisher_p": 0.4402674181027838,
+   "chi2": 1.1120346320346317,
+   "chi2_p": 0.29164009199917434,
+   "cramers_v": 0.1209629473518012,
+   "min_expected": 2.6315789473684212
+  },
+  {
+   "name": "Privacy barrier vs data-deletion motivator",
+   "groups": [
+    "Main barrier = personal data",
+    "Other barrier"
+   ],
+   "outcome": "Chose data deletion as motivator",
+   "table": [
+    [
+     6,
+     17
+    ],
+    [
+     12,
+     41
+    ]
+   ],
+   "share_a": 0.2608695652173913,
+   "share_b": 0.22641509433962265,
+   "n_a": 23,
+   "n_b": 53,
+   "fisher_odds_ratio": 1.2058823529411764,
+   "fisher_p": 0.7740260741550736,
+   "chi2": 0.1053435546377755,
+   "chi2_p": 0.7455090195376982,
+   "cramers_v": 0.03723035593609904,
+   "min_expected": 5.447368421052632
+  },
+  {
+   "name": "Age vs doorstep preference",
+   "groups": [
+    "Aged 18–24",
+    "Other ages"
+   ],
+   "outcome": "Wants doorstep",
+   "table": [
+    [
+     32,
+     18
+    ],
+    [
+     17,
+     9
+    ]
+   ],
+   "share_a": 0.64,
+   "share_b": 0.6538461538461539,
+   "n_a": 50,
+   "n_b": 26,
+   "fisher_odds_ratio": 0.9411764705882353,
+   "fisher_p": 1.0,
+   "chi2": 0.014317111459968557,
+   "chi2_p": 0.9047571360664688,
+   "cramers_v": 0.013725270326150304,
+   "min_expected": 9.236842105263158
+  },
+  {
+   "name": "Age vs willingness",
+   "groups": [
+    "Aged 18–24",
+    "Other ages"
+   ],
+   "outcome": "Definitely/probably yes",
+   "table": [
+    [
+     43,
+     7
+    ],
+    [
+     23,
+     3
+    ]
+   ],
+   "share_a": 0.86,
+   "share_b": 0.8846153846153846,
+   "n_a": 50,
+   "n_b": 26,
+   "fisher_odds_ratio": 0.8012422360248447,
+   "fisher_p": 1.0,
+   "chi2": 0.09070396270396275,
+   "chi2_p": 0.7632841132434496,
+   "cramers_v": 0.034546681367002445,
+   "min_expected": 3.4210526315789473
+  },
+  {
+   "name": "Stored stock vs doorstep preference",
+   "groups": [
+    "Stores 3 or more",
+    "Stores 0–2"
+   ],
+   "outcome": "Wants doorstep",
+   "table": [
+    [
+     21,
+     14
+    ],
+    [
+     24,
+     12
+    ]
+   ],
+   "share_a": 0.6,
+   "share_b": 0.6666666666666666,
+   "n_a": 35,
+   "n_b": 36,
+   "fisher_odds_ratio": 0.75,
+   "fisher_p": 0.6267933481385597,
+   "chi2": 0.33982905982906,
+   "chi2_p": 0.5599279084376427,
+   "cramers_v": 0.06918326955503612,
+   "min_expected": 12.816901408450704
+  },
+  {
+   "name": "Keeps devices at home vs willingness",
+   "groups": [
+    "Keeps devices at home",
+    "Does not"
+   ],
+   "outcome": "Definitely/probably yes",
+   "table": [
+    [
+     44,
+     6
+    ],
+    [
+     22,
+     4
+    ]
+   ],
+   "share_a": 0.88,
+   "share_b": 0.8461538461538461,
+   "n_a": 50,
+   "n_b": 26,
+   "fisher_odds_ratio": 1.3333333333333333,
+   "fisher_p": 0.7279285825762627,
+   "chi2": 0.1714871794871794,
+   "chi2_p": 0.6787934723038946,
+   "cramers_v": 0.047501686879628344,
+   "min_expected": 3.4210526315789473
+  }
+ ],
+ "spearman": [
+  {
+   "name": "Familiarity (1–4) vs willingness (1–5)",
+   "n": 76,
+   "rho": 0.08319626162530905,
+   "p": 0.474913165925715
+  },
+  {
+   "name": "Stored devices band (0–4) vs willingness (1–5)",
+   "n": 71,
+   "rho": -0.15003689259414893,
+   "p": 0.2117102569347934
+  }
+ ],
+ "binomial_willing_gt_half": {
+  "k": 66,
+  "n": 76,
+  "p": 1.480023219612894e-11
+ },
+ "binomial_doorstep_gt_half": {
+  "k": 44,
+  "n": 76,
+  "p": 0.10336842090419623
+ },
+ "crosstab_age_willingness": {
+  "rows": [
+   "Below 18",
+   "18–24",
+   "25–34",
+   "35–44",
+   "45 and above"
+  ],
+  "cols": [
+   "Definitely yes",
+   "Probably yes",
+   "Not sure",
+   "Probably not",
+   "Definitely not"
+  ],
+  "cells": [
+   [
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    23,
+    20,
+    6,
+    0,
+    1
+   ],
+   [
+    5,
+    10,
+    1,
+    1,
+    1
+   ],
+   [
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "crosstab_familiarity_willingness": {
+  "rows": [
+   "Very familiar",
+   "Somewhat familiar",
+   "Heard about it but know little",
+   "Not familiar"
+  ],
+  "cols": [
+   "Definitely yes",
+   "Probably yes",
+   "Not sure",
+   "Probably not",
+   "Definitely not"
+  ],
+  "cells": [
+   [
+    11,
+    6,
+    3,
+    1,
+    1
+   ],
+   [
+    14,
+    19,
+    1,
+    0,
+    0
+   ],
+   [
+    6,
+    6,
+    3,
+    0,
+    0
+   ],
+   [
+    1,
+    3,
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "barrier_by_channel": {}
+}

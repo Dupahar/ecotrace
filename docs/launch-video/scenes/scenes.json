@@ -1,0 +1,77 @@
+[
+ {
+  "file": "01.html",
+  "name": "Hook: 66% keep old electronics",
+  "durationSec": 7
+ },
+ {
+  "file": "02.html",
+  "name": "Problem: stuck in drawers",
+  "durationSec": 8
+ },
+ {
+  "file": "03.html",
+  "name": "Reveal: EcoTrace",
+  "durationSec": 6
+ },
+ {
+  "file": "04.html",
+  "name": "Book: drop a pin",
+  "durationSec": 10
+ },
+ {
+  "file": "05.html",
+  "name": "Book: count the items",
+  "durationSec": 7
+ },
+ {
+  "file": "06.html",
+  "name": "Book: slot + data wipe",
+  "durationSec": 8
+ },
+ {
+  "file": "07.html",
+  "name": "Ops: assign a van",
+  "durationSec": 11
+ },
+ {
+  "file": "08.html",
+  "name": "Driver: phone becomes the tracker",
+  "durationSec": 8
+ },
+ {
+  "file": "09.html",
+  "name": "Resident: live ETA",
+  "durationSec": 8
+ },
+ {
+  "file": "10.html",
+  "name": "Driver: collect + wipe",
+  "durationSec": 11
+ },
+ {
+  "file": "11.html",
+  "name": "Proof: signed record + verify",
+  "durationSec": 11
+ },
+ {
+  "file": "12.html",
+  "name": "Ops: hand-over manifest",
+  "durationSec": 9.5
+ },
+ {
+  "file": "13.html",
+  "name": "Impact: ops overview",
+  "durationSec": 9
+ },
+ {
+  "file": "14.html",
+  "name": "Trust: privacy + reliability",
+  "durationSec": 8
+ },
+ {
+  "file": "15.html",
+  "name": "CTA: book a free pickup",
+  "durationSec": 8
+ }
+]

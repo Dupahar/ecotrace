@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/>
+<!-- direction: warm editorial sticker — paper/ink, coral accent, lime highlighter -->
+<style>
+{{FONTS_CSS}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+:root{--ink:#1E1B3A;--paper:#FBF6EC;--coral:#F2603C;--lime:#C8F169}
+.frame{position:relative;width:{{W}}px;height:{{H}}px;overflow:hidden;font-family:'Body',sans-serif;-webkit-font-smoothing:antialiased}
+.frame.paper{background:var(--paper);color:var(--ink)}
+.frame.ink{background:var(--ink);color:var(--paper)}
+.dots{position:absolute;left:-140px;top:-140px;width:2200px;height:1360px;background-image:radial-gradient(circle,currentColor 2.2px,transparent 2.8px);background-size:44px 44px;opacity:.12}
+.abs{position:absolute}
+.kicker{position:absolute;font-family:'Mono';font-weight:500;font-size:22px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.kicker i{width:14px;height:14px;background:var(--coral);display:block;border-radius:3px}
+.h{position:absolute;font-family:'Display';font-weight:900;font-size:88px;line-height:1.02;letter-spacing:-.025em}
+.sub{position:absolute;font-family:'Body';font-weight:400;font-size:34px;line-height:1.32}
+.ink .sub{font-weight:300}
+.hl{position:relative;display:inline-block;padding:0 .1em;margin:0 -.03em}
+.hl .bg{position:absolute;left:0;right:0;top:.1em;bottom:.04em;background:var(--lime);transform-origin:0 50%;border-radius:8px}
+.hl .tx{position:relative}
+.ink .hl .tx{color:var(--ink)}
+.tag{position:absolute;right:56px;bottom:40px;font-family:'Mono';font-weight:500;font-size:18px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px;align-items:center;opacity:.8}
+.tag b{width:10px;height:10px;border-radius:50%;background:var(--coral);display:block}
+.phone{position:absolute;padding:14px;border-radius:60px;background:var(--ink);box-shadow:16px 18px 0 rgba(30,27,58,.16)}
+.ink .phone{background:#0c0a1f;box-shadow:0 0 0 3px rgba(251,246,236,.22),16px 18px 0 rgba(0,0,0,.35)}
+.screen{position:relative;overflow:hidden;border-radius:46px;background:#fff}
+.st{position:absolute;left:0;top:0;opacity:0}
+.crop{position:absolute;overflow:hidden;background:#fff}
+.sticker{border:3px solid var(--ink);border-radius:24px;box-shadow:12px 12px 0 var(--ink)}
+.ink .sticker{border-color:var(--paper);box-shadow:12px 12px 0 rgba(0,0,0,.45)}
+.browser{position:absolute;border-radius:18px;overflow:hidden;background:#fff;border:3px solid var(--ink);box-shadow:16px 18px 0 var(--ink)}
+.chrome{height:46px;background:var(--ink);display:flex;align-items:center;gap:9px;padding:0 18px}
+.chrome .d{width:12px;height:12px;border-radius:50%;background:rgba(251,246,236,.32)}
+.chrome .url{margin-left:14px;font-family:'Mono';font-weight:500;font-size:17px;color:rgba(251,246,236,.85);background:rgba(251,246,236,.1);padding:5px 14px;border-radius:8px}
+.view{position:relative;overflow:hidden}
+.rv{position:absolute;overflow:hidden;opacity:0}
+.rv img{position:absolute}
+.rv .cover{position:absolute;background:#fff;transform-origin:100% 50%}
+.touch{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(30,27,58,.42);opacity:0;z-index:30}
+.ring{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:5px solid var(--coral);opacity:0;z-index:31}
+.cursor{position:absolute;left:0;top:0;width:44px;height:44px;margin:-4px 0 0 -6px;z-index:40;opacity:0}
+.box{position:absolute;border:5px solid var(--coral);border-radius:12px;opacity:0;z-index:25}
+
+</style></head><body>
+<div class="frame ink" id="frame">
+<div class="dots" id="dots"></div>
+
+<div class="kicker" style="left:130px;top:170px" id="k"><i></i>07 · At the door</div>
+<div class="h" id="hd" data-om-id="headline" style="left:120px;top:230px;width:1050px;font-size:92px">Counted. Weighed. <span class="hl"><span class="bg"></span><span class="tx">Wiped.</span></span> Recorded.</div>
+<div class="abs" id="r0" style="left:130px;top:560px;display:flex;gap:22px;align-items:center;font-size:36px;font-weight:300"><span style="width:58px;height:58px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>4 devices checked against the booking</div><div class="abs" id="r1" style="left:130px;top:652px;display:flex;gap:22px;align-items:center;font-size:36px;font-weight:300"><span style="width:58px;height:58px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>3.4 kg on the hanging scale</div><div class="abs" id="r2" style="left:130px;top:744px;display:flex;gap:22px;align-items:center;font-size:36px;font-weight:300"><span style="width:58px;height:58px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Wipe: factory reset with encryption-key erase</div><div class="abs" id="r3" style="left:130px;top:836px;display:flex;gap:22px;align-items:center;font-size:36px;font-weight:300"><span style="width:58px;height:58px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Marked collected, record issued</div>
+<div class="phone" id="dc" data-om-id="dc" style="left:1240px;top:112px"><div class="screen" id="dc-screen" style="width:379px;height:821px"><img class="st" id="dc-drv_stop" src="{{ASSET:assets/drv_stop.png}}" style="left:0.0px;top:0.0px;width:379.0px;height:820.6px" alt=""><img class="st" id="dc-drv_dialog" src="{{ASSET:assets/drv_dialog.png}}" style="left:0.0px;top:0.0px;width:379.0px;height:820.6px" alt=""><img class="st" id="dc-drv_filled" src="{{ASSET:assets/drv_filled.png}}" style="left:0.0px;top:0.0px;width:379.0px;height:820.6px" alt=""><img class="st" id="dc-drv_done" src="{{ASSET:assets/drv_done.png}}" style="left:0.0px;top:0.0px;width:379.0px;height:820.6px" alt=""><div class="rv" id="rv-kg" style="left:36.8px;top:450.3px;width:305.4px;height:45.1px;z-index:5"><img src="{{ASSET:assets/drv_kg.png}}" style="left:-36.8px;top:-450.3px;width:379.0px;height:820.6px" alt=""><div class="cover" style="left:13.7px;top:3.7px;right:37.7px;bottom:3.7px"></div></div></div></div>
+<div class="tag" id="tag"><b></b>Real product · local demo data</div>
+
+<div class="cursor" id="cursor" data-om-id="guide-cursor"><svg viewBox="0 0 24 24" width="44" height="44"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" fill="#1E1B3A" stroke="#FBF6EC" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+{{GSAP}}
+<script>
+
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+function mk(parent, cls, css) { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css || {}); parent.appendChild(d); return d; }
+// switch a stack of real screenshots: only `id` visible from time t
+function show(id, t) {
+  const el = document.getElementById(id);
+  el.parentElement.querySelectorAll(':scope > .st').forEach(g => tl.set(g, { opacity: g === el ? 1 : 0 }, t));
+}
+function hide(sel, t) { tl.set(sel, { opacity: 0 }, t); }
+// finger tap inside a phone screen (screen-space px)
+function tap(screen, x, y, t) {
+  (window.__SFX = window.__SFX || []).push(['tap', t]);
+  const d = mk(screen, 'touch', { left: x + 'px', top: y + 'px' }), r = mk(screen, 'ring', { left: x + 'px', top: y + 'px' });
+  gsap.set(d, { opacity: 0, scale: 1.6 }); gsap.set(r, { opacity: 0, scale: 0.3 });
+  tl.to(d, { keyframes: [{ opacity: 1, scale: 1, duration: 0.22, ease: 'power2.out' }, { opacity: 1, duration: 0.12 }, { opacity: 0, duration: 0.3, ease: 'power2.in' }] }, t - 0.24);
+  tl.to(r, { keyframes: [{ opacity: 0.95, scale: 0.4, duration: 0.04, ease: 'none' }, { opacity: 0, scale: 1.5, duration: 0.6, ease: 'expo.out' }] }, t);
+}
+// desktop cursor in frame space
+let cx = null, cy = null, cfirst = true;
+function cursorTo(x, y, t, dur) {
+  const c = $('#cursor');
+  if (cfirst) { tl.fromTo(c, { x: x + 260, y: y + 220, opacity: 0 }, { x, y, opacity: 1, duration: dur, ease: 'power3.out' }, t); cfirst = false; }
+  else tl.fromTo(c, { x: cx, y: cy }, { x, y, duration: dur, ease: 'power2.inOut', immediateRender: false }, t);
+  cx = x; cy = y;
+}
+function click(t) {
+  (window.__SFX = window.__SFX || []).push(['click', t]);
+  const r = mk($('.frame'), 'ring', { left: cx + 'px', top: cy + 'px' });
+  tl.fromTo('#cursor', { scale: 1 }, { scale: 0.8, duration: 0.09, ease: 'power2.in', immediateRender: false, transformOrigin: '10% 10%' }, t);
+  tl.fromTo('#cursor', { scale: 0.8 }, { scale: 1, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, t + 0.09);
+  gsap.set(r, { opacity: 0, scale: 0.3 });
+  tl.to(r, { keyframes: [{ opacity: 0.95, scale: 0.4, duration: 0.04, ease: 'none' }, { opacity: 0, scale: 1.4, duration: 0.6, ease: 'expo.out' }] }, t);
+}
+// "typing": reveal the real typed text from a later screenshot, left to right, behind a shrinking cover
+function typeIn(id, t, dur, n) {
+  tl.set('#' + id, { opacity: 1 }, t);
+  tl.fromTo('#' + id + ' .cover', { scaleX: 1 }, { scaleX: 0, duration: dur, ease: 'steps(' + n + ')' }, t + 0.05);
+}
+function sweep(sel, t) {
+  tl.fromTo(sel + ' .bg', { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, t);
+  // on dark scenes the highlighted words read in paper until the lime sweep arrives, then flip to ink
+  if (document.querySelector('.frame.ink')) tl.fromTo(sel + ' .tx', { color: '#FBF6EC' }, { color: '#1E1B3A', duration: 0.25, ease: 'power1.out' }, t + 0.12);
+}
+
+tl.fromTo('#dots', { x: 0, y: 0 }, { x: -44, y: -22, duration: 11, ease: 'sine.inOut' }, 0);
+show('dc-drv_stop', 0);
+tl.fromTo('#dc', { y: 760, rotation: 5 }, { y: 0, rotation: 0, duration: 1.1, ease: 'power3.out' }, 0.2);
+tl.fromTo('#k', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 0.3);
+tl.fromTo('#hd', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power4.out' }, 0.4);
+const s = $('#dc-screen');
+tap(s, 84.3, 603.3, 1.7); show('dc-drv_dialog', 1.85);
+tap(s, 189.5, 472.8, 3.0); typeIn('rv-kg', 3.1, 0.45, 3);
+tap(s, 189.5, 598.6, 4.4); show('dc-drv_filled', 4.6); hide('#rv-kg', 4.6);
+tap(s, 268.8, 684.2, 6.5); show('dc-drv_done', 6.7);
+sweep('#hd', 4.65);
+tl.fromTo('#r0', { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 2.3);
+tl.fromTo('#r1', { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 3.6);
+tl.fromTo('#r2', { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 5.0);
+tl.fromTo('#r3', { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 7.0);
+tl.fromTo('#dc', { y: 0 }, { y: -10, duration: 2.4, ease: 'sine.inOut', immediateRender: false }, 7.2);
+tl.fromTo('#tag', { opacity: 0 }, { opacity: 0.8, duration: 0.5, ease: 'power1.out' }, 1.2);
+tl.set({}, {}, 11);
+window.__SCENE_TIMELINE__ = tl;
+window.__SCENE_DURATION__ = 11;
+</script>
+</body></html>

@@ -1,0 +1,1574 @@
+{
+ "generated": "2026-12-07T14:46:01.303Z",
+ "survey": {
+  "meta": {
+   "source_file": "ewaste.xlsx",
+   "generated": "2026-12-07T20:15:53",
+   "n": 76,
+   "target_n": 250,
+   "first_response": "2026-11-25T19:45:06",
+   "last_response": "2026-12-07T19:30:33",
+   "ci_method": "Wilson score interval, 95% (z = 1.96)",
+   "timestamp_repairs": [
+    {
+     "id": 35,
+     "raw": "46034.003946759258",
+     "as_read": "2026-01-12T00:05:41",
+     "repaired": "2026-12-01T00:05:41"
+    },
+    {
+     "id": 36,
+     "raw": "46034.006273148145",
+     "as_read": "2026-01-12T00:09:02",
+     "repaired": "2026-12-01T00:09:02"
+    },
+    {
+     "id": 37,
+     "raw": "46034.007303240738",
+     "as_read": "2026-01-12T00:10:31",
+     "repaired": "2026-12-01T00:10:31"
+    },
+    {
+     "id": 38,
+     "raw": "46034.018263888887",
+     "as_read": "2026-01-12T00:26:18",
+     "repaired": "2026-12-01T00:26:18"
+    },
+    {
+     "id": 39,
+     "raw": "46034.03738425926",
+     "as_read": "2026-01-12T00:53:50",
+     "repaired": "2026-12-01T00:53:50"
+    },
+    {
+     "id": 40,
+     "raw": "46034.232592592591",
+     "as_read": "2026-01-12T05:34:56",
+     "repaired": "2026-12-01T05:34:56"
+    },
+    {
+     "id": 41,
+     "raw": "46034.312928240739",
+     "as_read": "2026-01-12T07:30:37",
+     "repaired": "2026-12-01T07:30:37"
+    },
+    {
+     "id": 42,
+     "raw": "46034.368541666663",
+     "as_read": "2026-01-12T08:50:42",
+     "repaired": "2026-12-01T08:50:42"
+    },
+    {
+     "id": 43,
+     "raw": "46034.638495370367",
+     "as_read": "2026-01-12T15:19:26",
+     "repaired": "2026-12-01T15:19:26"
+    },
+    {
+     "id": 44,
+     "raw": "46034.647499999999",
+     "as_read": "2026-01-12T15:32:24",
+     "repaired": "2026-12-01T15:32:24"
+    },
+    {
+     "id": 45,
+     "raw": "46065.615659722222",
+     "as_read": "2026-02-12T14:46:33",
+     "repaired": "2026-12-02T14:46:33"
+    },
+    {
+     "id": 46,
+     "raw": "46065.812175925923",
+     "as_read": "2026-02-12T19:29:32",
+     "repaired": "2026-12-02T19:29:32"
+    },
+    {
+     "id": 47,
+     "raw": "46065.812916666669",
+     "as_read": "2026-02-12T19:30:36",
+     "repaired": "2026-12-02T19:30:36"
+    },
+    {
+     "id": 48,
+     "raw": "46065.81355324074",
+     "as_read": "2026-02-12T19:31:31",
+     "repaired": "2026-12-02T19:31:31"
+    },
+    {
+     "id": 49,
+     "raw": "46065.814317129632",
+     "as_read": "2026-02-12T19:32:37",
+     "repaired": "2026-12-02T19:32:37"
+    },
+    {
+     "id": 50,
+     "raw": "46065.81490740741",
+     "as_read": "2026-02-12T19:33:28",
+     "repaired": "2026-12-02T19:33:28"
+    },
+    {
+     "id": 51,
+     "raw": "46065.815474537034",
+     "as_read": "2026-02-12T19:34:17",
+     "repaired": "2026-12-02T19:34:17"
+    },
+    {
+     "id": 52,
+     "raw": "46065.816006944442",
+     "as_read": "2026-02-12T19:35:03",
+     "repaired": "2026-12-02T19:35:03"
+    },
+    {
+     "id": 53,
+     "raw": "46065.816793981481",
+     "as_read": "2026-02-12T19:36:11",
+     "repaired": "2026-12-02T19:36:11"
+    },
+    {
+     "id": 54,
+     "raw": "46065.817650462966",
+     "as_read": "2026-02-12T19:37:25",
+     "repaired": "2026-12-02T19:37:25"
+    },
+    {
+     "id": 55,
+     "raw": "46065.81863425926",
+     "as_read": "2026-02-12T19:38:50",
+     "repaired": "2026-12-02T19:38:50"
+    },
+    {
+     "id": 56,
+     "raw": "46065.819155092591",
+     "as_read": "2026-02-12T19:39:35",
+     "repaired": "2026-12-02T19:39:35"
+    },
+    {
+     "id": 57,
+     "raw": "46065.819791666669",
+     "as_read": "2026-02-12T19:40:30",
+     "repaired": "2026-12-02T19:40:30"
+    },
+    {
+     "id": 58,
+     "raw": "46065.820381944446",
+     "as_read": "2026-02-12T19:41:21",
+     "repaired": "2026-12-02T19:41:21"
+    },
+    {
+     "id": 59,
+     "raw": "46065.821423611109",
+     "as_read": "2026-02-12T19:42:51",
+     "repaired": "2026-12-02T19:42:51"
+    },
+    {
+     "id": 60,
+     "raw": "46065.822118055556",
+     "as_read": "2026-02-12T19:43:51",
+     "repaired": "2026-12-02T19:43:51"
+    },
+    {
+     "id": 61,
+     "raw": "46065.845254629632",
+     "as_read": "2026-02-12T20:17:10",
+     "repaired": "2026-12-02T20:17:10"
+    },
+    {
+     "id": 62,
+     "raw": "46065.907870370371",
+     "as_read": "2026-02-12T21:47:20",
+     "repaired": "2026-12-02T21:47:20"
+    },
+    {
+     "id": 63,
+     "raw": "46093.44085648148",
+     "as_read": "2026-03-12T10:34:50",
+     "repaired": "2026-12-03T10:34:50"
+    },
+    {
+     "id": 64,
+     "raw": "46093.553460648145",
+     "as_read": "2026-03-12T13:16:59",
+     "repaired": "2026-12-03T13:16:59"
+    },
+    {
+     "id": 65,
+     "raw": "46124.760960648149",
+     "as_read": "2026-04-12T18:15:47",
+     "repaired": "2026-12-04T18:15:47"
+    },
+    {
+     "id": 66,
+     "raw": "46124.761886574073",
+     "as_read": "2026-04-12T18:17:07",
+     "repaired": "2026-12-04T18:17:07"
+    },
+    {
+     "id": 67,
+     "raw": "46124.762870370374",
+     "as_read": "2026-04-12T18:18:32",
+     "repaired": "2026-12-04T18:18:32"
+    },
+    {
+     "id": 68,
+     "raw": "46124.87232638889",
+     "as_read": "2026-04-12T20:56:09",
+     "repaired": "2026-12-04T20:56:09"
+    },
+    {
+     "id": 69,
+     "raw": "46215.638969907406",
+     "as_read": "2026-07-12T15:20:07",
+     "repaired": "2026-12-07T15:20:07"
+    },
+    {
+     "id": 70,
+     "raw": "46215.639988425923",
+     "as_read": "2026-07-12T15:21:35",
+     "repaired": "2026-12-07T15:21:35"
+    },
+    {
+     "id": 71,
+     "raw": "46215.645266203705",
+     "as_read": "2026-07-12T15:29:11",
+     "repaired": "2026-12-07T15:29:11"
+    },
+    {
+     "id": 72,
+     "raw": "46215.64638888889",
+     "as_read": "2026-07-12T15:30:48",
+     "repaired": "2026-12-07T15:30:48"
+    },
+    {
+     "id": 73,
+     "raw": "46215.647233796299",
+     "as_read": "2026-07-12T15:32:01",
+     "repaired": "2026-12-07T15:32:01"
+    },
+    {
+     "id": 74,
+     "raw": "46215.648148148146",
+     "as_read": "2026-07-12T15:33:20",
+     "repaired": "2026-12-07T15:33:20"
+    },
+    {
+     "id": 75,
+     "raw": "46215.765185185184",
+     "as_read": "2026-07-12T18:21:52",
+     "repaired": "2026-12-07T18:21:52"
+    },
+    {
+     "id": 76,
+     "raw": "46215.812881944446",
+     "as_read": "2026-07-12T19:30:33",
+     "repaired": "2026-12-07T19:30:33"
+    }
+   ]
+  },
+  "quality_flags": 30,
+  "quality_by_field": {
+   "motivators": 14,
+   "features": 11,
+   "pin": 5
+  },
+  "summary": {
+   "age": {
+    "question": "Age group",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "Below 18",
+      "count": 2,
+      "share": 0.02631578947368421,
+      "ci_low": 0.007246507130607822,
+      "ci_high": 0.09096795750937933
+     },
+     {
+      "label": "18–24",
+      "count": 50,
+      "share": 0.6578947368421053,
+      "ci_low": 0.5459568776794728,
+      "ci_high": 0.7546383007738648
+     },
+     {
+      "label": "25–34",
+      "count": 18,
+      "share": 0.23684210526315788,
+      "ci_low": 0.15539206970596958,
+      "ci_high": 0.34361596620513435
+     },
+     {
+      "label": "35–44",
+      "count": 4,
+      "share": 0.05263157894736842,
+      "ci_low": 0.020655095015801955,
+      "ci_high": 0.1276585660330748
+     },
+     {
+      "label": "45 and above",
+      "count": 2,
+      "share": 0.02631578947368421,
+      "ci_low": 0.007246507130607822,
+      "ci_high": 0.09096795750937933
+     }
+    ]
+   },
+   "owned": {
+    "question": "Electronics owned or used",
+    "answered": 76,
+    "multi": true,
+    "rows": [
+     {
+      "label": "Mobile phones",
+      "count": 72,
+      "share": 0.9473684210526315,
+      "ci_low": 0.8723414339669251,
+      "ci_high": 0.979344904984198
+     },
+     {
+      "label": "Laptops / Computers",
+      "count": 64,
+      "share": 0.8421052631578947,
+      "ci_low": 0.7439836132582393,
+      "ci_high": 0.9073059400573255
+     },
+     {
+      "label": "Chargers / Earphones / Cables",
+      "count": 61,
+      "share": 0.8026315789473685,
+      "ci_low": 0.6995595508255928,
+      "ci_high": 0.8765812078766376
+     },
+     {
+      "label": "Refrigerators / Washing machines",
+      "count": 55,
+      "share": 0.7236842105263158,
+      "ci_low": 0.6142442230029846,
+      "ci_high": 0.8115989464725769
+     },
+     {
+      "label": "Televisions",
+      "count": 53,
+      "share": 0.6973684210526315,
+      "ci_low": 0.5866558660798696,
+      "ci_high": 0.7890881069868022
+     },
+     {
+      "label": "Batteries / Power banks",
+      "count": 48,
+      "share": 0.631578947368421,
+      "ci_low": 0.5192485688815169,
+      "ci_high": 0.731247413162931
+     },
+     {
+      "label": "Tablets",
+      "count": 48,
+      "share": 0.631578947368421,
+      "ci_low": 0.5192485688815169,
+      "ci_high": 0.731247413162931
+     },
+     {
+      "label": "Other electronic appliances",
+      "count": 32,
+      "share": 0.42105263157894735,
+      "ci_low": 0.3164844262757472,
+      "ci_high": 0.533217984497584
+     }
+    ]
+   },
+   "stored": {
+    "question": "Unused / damaged devices stored at home",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "None",
+      "count": 14,
+      "share": 0.18421052631578946,
+      "ci_low": 0.11302493284924942,
+      "ci_high": 0.2857847102440753
+     },
+     {
+      "label": "1–2",
+      "count": 22,
+      "share": 0.2894736842105263,
+      "ci_low": 0.19960875564331393,
+      "ci_high": 0.39959767308556926
+     },
+     {
+      "label": "3–5",
+      "count": 18,
+      "share": 0.23684210526315788,
+      "ci_low": 0.15539206970596958,
+      "ci_high": 0.34361596620513435
+     },
+     {
+      "label": "6–10",
+      "count": 12,
+      "share": 0.15789473684210525,
+      "ci_low": 0.09269405994267452,
+      "ci_high": 0.25601638674176064
+     },
+     {
+      "label": "More than 10",
+      "count": 5,
+      "share": 0.06578947368421052,
+      "ci_low": 0.02842611306337576,
+      "ci_high": 0.1449371461899458
+     },
+     {
+      "label": "Not sure",
+      "count": 5,
+      "share": 0.06578947368421052,
+      "ci_low": 0.02842611306337576,
+      "ci_high": 0.1449371461899458
+     }
+    ]
+   },
+   "habits": {
+    "question": "What respondents usually do with old devices",
+    "answered": 76,
+    "multi": true,
+    "rows": [
+     {
+      "label": "Keep them at home",
+      "count": 50,
+      "share": 0.6578947368421053,
+      "ci_low": 0.5459568776794728,
+      "ci_high": 0.7546383007738648
+     },
+     {
+      "label": "Repair and reuse",
+      "count": 39,
+      "share": 0.5131578947368421,
+      "ci_low": 0.4028849903549509,
+      "ci_high": 0.622164607849494
+     },
+     {
+      "label": "Sell to scrap dealers",
+      "count": 15,
+      "share": 0.19736842105263158,
+      "ci_low": 0.12341879212336243,
+      "ci_high": 0.30044044917440715
+     },
+     {
+      "label": "Give to friends or family",
+      "count": 14,
+      "share": 0.18421052631578946,
+      "ci_low": 0.11302493284924942,
+      "ci_high": 0.2857847102440753
+     },
+     {
+      "label": "Throw away with regular waste",
+      "count": 13,
+      "share": 0.17105263157894737,
+      "ci_low": 0.10277922110932626,
+      "ci_high": 0.27098082377955374
+     },
+     {
+      "label": "Exchange while buying new products",
+      "count": 13,
+      "share": 0.17105263157894737,
+      "ci_low": 0.10277922110932626,
+      "ci_high": 0.27098082377955374
+     },
+     {
+      "label": "Sell to second-hand buyers",
+      "count": 10,
+      "share": 0.13157894736842105,
+      "ci_low": 0.07306803021855036,
+      "ci_high": 0.22554322005699518
+     },
+     {
+      "label": "Donate",
+      "count": 5,
+      "share": 0.06578947368421052,
+      "ci_low": 0.02842611306337576,
+      "ci_high": 0.1449371461899458
+     },
+     {
+      "label": "Give to authorised recyclers",
+      "count": 4,
+      "share": 0.05263157894736842,
+      "ci_low": 0.020655095015801955,
+      "ci_high": 0.1276585660330748
+     }
+    ]
+   },
+   "barrier": {
+    "question": "Biggest reason for not disposing / recycling",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "I am concerned about personal data",
+      "count": 23,
+      "share": 0.3026315789473684,
+      "ci_low": 0.2109118930131978,
+      "ci_high": 0.41334413392013025
+     },
+     {
+      "label": "I may need them in the future",
+      "count": 16,
+      "share": 0.21052631578947367,
+      "ci_low": 0.13395033382180127,
+      "ci_high": 0.31495850568041306
+     },
+     {
+      "label": "No particular reason",
+      "count": 14,
+      "share": 0.18421052631578946,
+      "ci_low": 0.11302493284924942,
+      "ci_high": 0.2857847102440753
+     },
+     {
+      "label": "I do not know where to recycle them",
+      "count": 9,
+      "share": 0.11842105263157894,
+      "ci_low": 0.06356747118952921,
+      "ci_high": 0.20999418088157157
+     },
+     {
+      "label": "They still have resale value",
+      "count": 5,
+      "share": 0.06578947368421052,
+      "ci_low": 0.02842611306337576,
+      "ci_high": 0.1449371461899458
+     },
+     {
+      "label": "Lack of time or convenience",
+      "count": 4,
+      "share": 0.05263157894736842,
+      "ci_low": 0.020655095015801955,
+      "ci_high": 0.1276585660330748
+     },
+     {
+      "label": "I do not trust recycling agencies",
+      "count": 3,
+      "share": 0.039473684210526314,
+      "ci_low": 0.013514390129808602,
+      "ci_high": 0.10974967271462335
+     },
+     {
+      "label": "Collection centres are too far away",
+      "count": 2,
+      "share": 0.02631578947368421,
+      "ci_low": 0.007246507130607822,
+      "ci_high": 0.09096795750937933
+     }
+    ]
+   },
+   "familiarity": {
+    "question": "Familiarity with e-waste and its impact",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "Very familiar",
+      "count": 22,
+      "share": 0.2894736842105263,
+      "ci_low": 0.19960875564331393,
+      "ci_high": 0.39959767308556926
+     },
+     {
+      "label": "Somewhat familiar",
+      "count": 34,
+      "share": 0.4473684210526316,
+      "ci_low": 0.34080475999833526,
+      "ci_high": 0.5589968471838855
+     },
+     {
+      "label": "Heard about it but know little",
+      "count": 15,
+      "share": 0.19736842105263158,
+      "ci_low": 0.12341879212336243,
+      "ci_high": 0.30044044917440715
+     },
+     {
+      "label": "Not familiar",
+      "count": 5,
+      "share": 0.06578947368421052,
+      "ci_low": 0.02842611306337576,
+      "ci_high": 0.1449371461899458
+     }
+    ]
+   },
+   "motivators": {
+    "question": "What would motivate recycling (choose up to two)",
+    "answered": 76,
+    "multi": true,
+    "rows": [
+     {
+      "label": "Free doorstep collection",
+      "count": 34,
+      "share": 0.4473684210526316,
+      "ci_low": 0.34080475999833526,
+      "ci_high": 0.5589968471838855
+     },
+     {
+      "label": "Nearby collection centres",
+      "count": 23,
+      "share": 0.3026315789473684,
+      "ci_low": 0.2109118930131978,
+      "ci_high": 0.41334413392013025
+     },
+     {
+      "label": "Instant cash / UPI payment",
+      "count": 22,
+      "share": 0.2894736842105263,
+      "ci_low": 0.19960875564331393,
+      "ci_high": 0.39959767308556926
+     },
+     {
+      "label": "Exchange offers or shopping discounts",
+      "count": 21,
+      "share": 0.27631578947368424,
+      "ci_low": 0.18840105352742306,
+      "ci_high": 0.38575577699701535
+     },
+     {
+      "label": "Secure personal data deletion",
+      "count": 18,
+      "share": 0.23684210526315788,
+      "ci_low": 0.15539206970596958,
+      "ci_high": 0.34361596620513435
+     },
+     {
+      "label": "Environmental protection",
+      "count": 16,
+      "share": 0.21052631578947367,
+      "ci_low": 0.13395033382180127,
+      "ci_high": 0.31495850568041306
+     },
+     {
+      "label": "No particular incentive",
+      "count": 11,
+      "share": 0.14473684210526316,
+      "ci_low": 0.08278431339921274,
+      "ci_high": 0.24087653508077764
+     },
+     {
+      "label": "Recycling certificates or reward points",
+      "count": 3,
+      "share": 0.039473684210526314,
+      "ci_low": 0.013514390129808602,
+      "ci_high": 0.10974967271462335
+     }
+    ]
+   },
+   "channel": {
+    "question": "Preferred collection method",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "Free doorstep pickup",
+      "count": 44,
+      "share": 0.5789473684210527,
+      "ci_low": 0.46678201550241605,
+      "ci_high": 0.6835155737242529
+     },
+     {
+      "label": "Nearby collection centre",
+      "count": 17,
+      "share": 0.2236842105263158,
+      "ci_low": 0.1446106442066905,
+      "ci_high": 0.3293477934999686
+     },
+     {
+      "label": "Authorised recycling centre",
+      "count": 9,
+      "share": 0.11842105263157894,
+      "ci_low": 0.06356747118952921,
+      "ci_high": 0.20999418088157157
+     },
+     {
+      "label": "College / University collection point",
+      "count": 3,
+      "share": 0.039473684210526314,
+      "ci_low": 0.013514390129808602,
+      "ci_high": 0.10974967271462335
+     },
+     {
+      "label": "Electronic retail shop drop-off",
+      "count": 2,
+      "share": 0.02631578947368421,
+      "ci_low": 0.007246507130607822,
+      "ci_high": 0.09096795750937933
+     },
+     {
+      "label": "Municipal collection point",
+      "count": 1,
+      "share": 0.013157894736842105,
+      "ci_low": 0.002326420140567463,
+      "ci_high": 0.0708384462949749
+     }
+    ]
+   },
+   "distance": {
+    "question": "Distance willing to travel",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "Within 1 km",
+      "count": 23,
+      "share": 0.3026315789473684,
+      "ci_low": 0.2109118930131978,
+      "ci_high": 0.41334413392013025
+     },
+     {
+      "label": "1–3 km",
+      "count": 25,
+      "share": 0.32894736842105265,
+      "ci_low": 0.2337912044636209,
+      "ci_high": 0.44056401887859675
+     },
+     {
+      "label": "3–5 km",
+      "count": 8,
+      "share": 0.10526315789473684,
+      "ci_low": 0.054310612607017986,
+      "ci_high": 0.19420144125963795
+     },
+     {
+      "label": "Prefer doorstep pickup",
+      "count": 20,
+      "share": 0.2631578947368421,
+      "ci_low": 0.1772926637089946,
+      "ci_high": 0.371814568610999
+     }
+    ]
+   },
+   "willingness": {
+    "question": "Would use a free, authorised local service",
+    "answered": 76,
+    "multi": false,
+    "rows": [
+     {
+      "label": "Definitely yes",
+      "count": 32,
+      "share": 0.42105263157894735,
+      "ci_low": 0.3164844262757472,
+      "ci_high": 0.533217984497584
+     },
+     {
+      "label": "Probably yes",
+      "count": 34,
+      "share": 0.4473684210526316,
+      "ci_low": 0.34080475999833526,
+      "ci_high": 0.5589968471838855
+     },
+     {
+      "label": "Not sure",
+      "count": 7,
+      "share": 0.09210526315789473,
+      "ci_low": 0.04533342778112863,
+      "ci_high": 0.17812902788108254
+     },
+     {
+      "label": "Probably not",
+      "count": 1,
+      "share": 0.013157894736842105,
+      "ci_low": 0.002326420140567463,
+      "ci_high": 0.0708384462949749
+     },
+     {
+      "label": "Definitely not",
+      "count": 2,
+      "share": 0.02631578947368421,
+      "ci_low": 0.007246507130607822,
+      "ci_high": 0.09096795750937933
+     }
+    ]
+   },
+   "features": {
+    "question": "Most useful platform features (choose up to three)",
+    "answered": 76,
+    "multi": true,
+    "rows": [
+     {
+      "label": "Locate nearest collection centre",
+      "count": 43,
+      "share": 0.5657894736842105,
+      "ci_low": 0.4538555158542199,
+      "ci_high": 0.671392475168004
+     },
+     {
+      "label": "Book doorstep collection",
+      "count": 42,
+      "share": 0.5526315789473685,
+      "ci_low": 0.4410031528161144,
+      "ci_high": 0.6591952400016647
+     },
+     {
+      "label": "Secure data deletion confirmation",
+      "count": 24,
+      "share": 0.3157894736842105,
+      "ci_low": 0.22230704805907556,
+      "ci_high": 0.42699857707869726
+     },
+     {
+      "label": "Track collection and recycling status",
+      "count": 21,
+      "share": 0.27631578947368424,
+      "ci_low": 0.18840105352742306,
+      "ci_high": 0.38575577699701535
+     },
+     {
+      "label": "Estimate the value of old devices",
+      "count": 20,
+      "share": 0.2631578947368421,
+      "ci_low": 0.1772926637089946,
+      "ci_high": 0.371814568610999
+     },
+     {
+      "label": "Receive instant rewards",
+      "count": 14,
+      "share": 0.18421052631578946,
+      "ci_low": 0.11302493284924942,
+      "ci_high": 0.2857847102440753
+     },
+     {
+      "label": "View environmental impact",
+      "count": 10,
+      "share": 0.13157894736842105,
+      "ci_low": 0.07306803021855036,
+      "ci_high": 0.22554322005699518
+     },
+     {
+      "label": "Download recycling certificate",
+      "count": 7,
+      "share": 0.09210526315789473,
+      "ci_low": 0.04533342778112863,
+      "ci_high": 0.17812902788108254
+     }
+    ]
+   }
+  },
+  "pins": [
+   {
+    "pin": "180001",
+    "count": 21
+   },
+   {
+    "pin": "180004",
+    "count": 7
+   },
+   {
+    "pin": "180020",
+    "count": 4
+   },
+   {
+    "pin": "180006",
+    "count": 4
+   },
+   {
+    "pin": "180002",
+    "count": 4
+   },
+   {
+    "pin": "182101",
+    "count": 3
+   },
+   {
+    "pin": "180011",
+    "count": 2
+   },
+   {
+    "pin": "181132",
+    "count": 2
+   },
+   {
+    "pin": "180003",
+    "count": 2
+   },
+   {
+    "pin": "182222",
+    "count": 2
+   },
+   {
+    "pin": "180005",
+    "count": 2
+   },
+   {
+    "pin": "180015",
+    "count": 1
+   },
+   {
+    "pin": "182143",
+    "count": 1
+   },
+   {
+    "pin": "182203",
+    "count": 1
+   },
+   {
+    "pin": "249401",
+    "count": 1
+   },
+   {
+    "pin": "134114",
+    "count": 1
+   },
+   {
+    "pin": "181101",
+    "count": 1
+   },
+   {
+    "pin": "305004",
+    "count": 1
+   },
+   {
+    "pin": "181133",
+    "count": 1
+   },
+   {
+    "pin": "110051",
+    "count": 1
+   },
+   {
+    "pin": "190019",
+    "count": 1
+   },
+   {
+    "pin": "250002",
+    "count": 1
+   },
+   {
+    "pin": "180007",
+    "count": 1
+   },
+   {
+    "pin": "302004",
+    "count": 1
+   },
+   {
+    "pin": "182121",
+    "count": 1
+   },
+   {
+    "pin": "180013",
+    "count": 1
+   },
+   {
+    "pin": "181221",
+    "count": 1
+   },
+   {
+    "pin": "180010",
+    "count": 1
+   },
+   {
+    "pin": "303007",
+    "count": 1
+   },
+   {
+    "pin": "1335",
+    "count": 1
+   },
+   {
+    "pin": "18002",
+    "count": 1
+   },
+   {
+    "pin": "18004",
+    "count": 1
+   },
+   {
+    "pin": "18003",
+    "count": 1
+   },
+   {
+    "pin": "Janipur",
+    "count": 1
+   }
+  ]
+ },
+ "poc": {
+  "config": {
+   "households": 2000,
+   "horizonDays": 90,
+   "runs": 20,
+   "seed": 42
+  },
+  "scenarios": [
+   {
+    "id": "A",
+    "name": "Status quo: 3 centres",
+    "devicesCollected": {
+     "mean": 1700.2,
+     "p5": 1544.7,
+     "p95": 1884.05
+    },
+    "participationRate": {
+     "mean": 0.28228878613349573,
+     "p5": 0.25869699821957115,
+     "p95": 0.30881427921246296
+    },
+    "meanWaitDays": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    },
+    "cancelled": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    }
+   },
+   {
+    "id": "B",
+    "name": "6 optimised centres",
+    "devicesCollected": {
+     "mean": 2066.7,
+     "p5": 1878.65,
+     "p95": 2219.5
+    },
+    "participationRate": {
+     "mean": 0.3323352367451429,
+     "p5": 0.30733728933270216,
+     "p95": 0.3485489256203377
+    },
+    "meanWaitDays": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    },
+    "cancelled": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    }
+   },
+   {
+    "id": "C",
+    "name": "3 centres + doorstep (1 van, 10 pickups/day)",
+    "devicesCollected": {
+     "mean": 4471.9,
+     "p5": 4279.35,
+     "p95": 4664.45
+    },
+    "participationRate": {
+     "mean": 0.65256246657667,
+     "p5": 0.6372454399817968,
+     "p95": 0.6671852312798174
+    },
+    "meanWaitDays": {
+     "mean": 0.23089510872535018,
+     "p5": 0.14614092118390423,
+     "p95": 0.37330926077918974
+    },
+    "cancelled": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    }
+   },
+   {
+    "id": "D",
+    "name": "C + instant cash + certified data deletion",
+    "devicesCollected": {
+     "mean": 5256.75,
+     "p5": 5066.8,
+     "p95": 5531.45
+    },
+    "participationRate": {
+     "mean": 0.7531831943162083,
+     "p5": 0.7338430974060912,
+     "p95": 0.7713127284241404
+    },
+    "meanWaitDays": {
+     "mean": 2.4139839488326276,
+     "p5": 1.0791527313266445,
+     "p95": 4.166521281860926
+    },
+    "cancelled": {
+     "mean": 3.3,
+     "p5": 0,
+     "p95": 19.550000000000008
+    }
+   },
+   {
+    "id": "E",
+    "name": "D with 2 vans",
+    "devicesCollected": {
+     "mean": 5456.55,
+     "p5": 5229.6,
+     "p95": 5606.5
+    },
+    "participationRate": {
+     "mean": 0.78047034283402,
+     "p5": 0.7637218320163885,
+     "p95": 0.797976943789905
+    },
+    "meanWaitDays": {
+     "mean": 0.0004857563610871351,
+     "p5": 0,
+     "p95": 0.002225211211325495
+    },
+    "cancelled": {
+     "mean": 0,
+     "p5": 0,
+     "p95": 0
+    }
+   }
+  ]
+ },
+ "twin": {
+  "anchors": [
+   {
+    "pin": "180001",
+    "weight": 21,
+    "label": "180001, Jammu",
+    "lat": 32.7253656,
+    "lon": 74.8625505
+   },
+   {
+    "pin": "180004",
+    "weight": 7,
+    "label": "180004, Jammu",
+    "lat": 32.7029947,
+    "lon": 74.8610186
+   },
+   {
+    "pin": "180020",
+    "weight": 4,
+    "label": "180020, Jammu",
+    "lat": 32.6915949,
+    "lon": 74.8789824
+   },
+   {
+    "pin": "180006",
+    "weight": 4,
+    "label": "180006, Jammu",
+    "lat": 32.7169996,
+    "lon": 74.8677287
+   },
+   {
+    "pin": "180002",
+    "weight": 4,
+    "label": "180002, Jammu",
+    "lat": 32.7327826,
+    "lon": 74.8403252
+   },
+   {
+    "pin": "182101",
+    "weight": 3,
+    "label": "182101, Udhampur",
+    "lat": 32.9253296,
+    "lon": 75.1351686
+   },
+   {
+    "pin": "180011",
+    "weight": 2,
+    "label": "180011, Jammu",
+    "lat": 32.6773909,
+    "lon": 74.9015089
+   },
+   {
+    "pin": "181132",
+    "weight": 2,
+    "label": "181132, Jammu",
+    "lat": 32.6382458,
+    "lon": 74.85821
+   },
+   {
+    "pin": "180003",
+    "weight": 2,
+    "label": "180003, Jammu",
+    "lat": 32.695183,
+    "lon": 74.8500132
+   },
+   {
+    "pin": "180005",
+    "weight": 2,
+    "label": "180005, Jammu",
+    "lat": 32.7424869,
+    "lon": 74.8571988
+   },
+   {
+    "pin": "180015",
+    "weight": 1,
+    "label": "180015, Jammu",
+    "lat": 32.6908777,
+    "lon": 74.8982427
+   },
+   {
+    "pin": "181101",
+    "weight": 1,
+    "label": "181101, Jammu",
+    "lat": 32.7137167,
+    "lon": 74.829273
+   },
+   {
+    "pin": "181133",
+    "weight": 1,
+    "label": "181133, Samba",
+    "lat": 32.6363998,
+    "lon": 74.9185248
+   },
+   {
+    "pin": "180007",
+    "weight": 1,
+    "label": "180007, Jammu",
+    "lat": 32.7654502,
+    "lon": 74.8499433
+   },
+   {
+    "pin": "180013",
+    "weight": 1,
+    "label": "180013, Jammu",
+    "lat": 32.772357,
+    "lon": 74.8358576
+   },
+   {
+    "pin": "181221",
+    "weight": 1,
+    "label": "181221, Jammu",
+    "lat": 32.8102687,
+    "lon": 74.9131828
+   },
+   {
+    "pin": "180010",
+    "weight": 1,
+    "label": "180010, Jammu",
+    "lat": 32.6697465,
+    "lon": 74.877936
+   }
+  ],
+  "excluded": [
+   {
+    "pin": "182121",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "1335",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "18002",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "18004",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "18003",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "Janipur",
+    "reason": "not found by geocoder"
+   },
+   {
+    "pin": "182222",
+    "reason": "85 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "182143",
+    "reason": "60 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "182203",
+    "reason": "100 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "249401",
+    "reason": "435 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "134114",
+    "reason": "289 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "305004",
+    "reason": "690 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "110051",
+    "reason": "504 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "190019",
+    "reason": "142 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "250002",
+    "reason": "493 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "302004",
+    "reason": "651 km from main cluster (limit 40 km)"
+   },
+   {
+    "pin": "303007",
+    "reason": "655 km from main cluster (limit 40 km)"
+   }
+  ],
+  "buildings": {
+   "source": "Microsoft Global ML Building Footprints",
+   "source_url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+   "licence": "ODbL 1.0 (Open Data Commons Open Database License)",
+   "files": [
+    "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=India/quadkey=123103230/part-00096-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz"
+   ],
+   "bbox": [
+    74.78656160863585,
+    32.60022493068171,
+    75.17787999136415,
+    32.961504469318285
+   ],
+   "count": 263572,
+   "with_height": 0,
+   "fields": [
+    "lon*1e5",
+    "lat*1e5",
+    "area_m2",
+    "height_dm (-1 = unknown)"
+   ],
+   "generated": "2026-12-07T20:09:08"
+  },
+  "households": 3000,
+  "householdsOnBuildings": 3000,
+  "sensitivity": {
+   "config": {
+    "households": 3000,
+    "days": 30,
+    "reps": 3,
+    "bootstrap": 20,
+    "centres": 3,
+    "vans": 2,
+    "doorstep": true,
+    "seed": 42
+   },
+   "base": {
+    "devicesCollected": 6924,
+    "participation": 0.6640731640731641,
+    "unmet": 0,
+    "meanWaitH": 12.557090312087164,
+    "vanKm": 6486.55938309129
+   },
+   "rows": [
+    {
+     "label": "Stated willingness → actual action (×)",
+     "low": 0.5,
+     "high": 1.5,
+     "lowRes": {
+      "devicesCollected": 3538.6666666666665,
+      "participation": 0.3392028392028392,
+      "unmet": 0,
+      "meanWaitH": 5.77803032191868,
+      "vanKm": 6172.659759886871
+     },
+     "highRes": {
+      "devicesCollected": 8430.666666666666,
+      "participation": 0.8114933114933115,
+      "unmet": 81,
+      "meanWaitH": 22.57749702512565,
+      "vanKm": 5783.263193546666
+     }
+    },
+    {
+     "label": "Lift per matched motivator",
+     "low": 0.1,
+     "high": 0.4,
+     "lowRes": {
+      "devicesCollected": 6447.333333333333,
+      "participation": 0.6283101283101282,
+      "unmet": 0,
+      "meanWaitH": 10.06730251820798,
+      "vanKm": 6644.121535998937
+     },
+     "highRes": {
+      "devicesCollected": 7220.666666666667,
+      "participation": 0.6853671853671853,
+      "unmet": 0,
+      "meanWaitH": 13.170900236556049,
+      "vanKm": 6369.054863274611
+     }
+    },
+    {
+     "label": "Lift when main barrier removed",
+     "low": 0.25,
+     "high": 0.75,
+     "lowRes": {
+      "devicesCollected": 6882.666666666667,
+      "participation": 0.662025662025662,
+      "unmet": 0,
+      "meanWaitH": 12.460151095712805,
+      "vanKm": 6506.884318052039
+     },
+     "highRes": {
+      "devicesCollected": 6941.333333333333,
+      "participation": 0.6648921648921648,
+      "unmet": 0,
+      "meanWaitH": 12.50508622115529,
+      "vanKm": 6531.310819139292
+     }
+    },
+    {
+     "label": "Doorstep patience (days)",
+     "low": 1,
+     "high": 7,
+     "lowRes": {
+      "devicesCollected": 6705,
+      "participation": 0.6445536445536445,
+      "unmet": 47.666666666666664,
+      "meanWaitH": 8.82282863868994,
+      "vanKm": 6566.867061236019
+     },
+     "highRes": {
+      "devicesCollected": 6924,
+      "participation": 0.6640731640731641,
+      "unmet": 0,
+      "meanWaitH": 12.557090312087164,
+      "vanKm": 6486.55938309129
+     }
+    },
+    {
+     "label": "Max travel if \"prefer doorstep\" (km)",
+     "low": 0.25,
+     "high": 1.5,
+     "lowRes": {
+      "devicesCollected": 6924,
+      "participation": 0.6640731640731641,
+      "unmet": 0,
+      "meanWaitH": 12.557090312087164,
+      "vanKm": 6486.55938309129
+     },
+     "highRes": {
+      "devicesCollected": 6924,
+      "participation": 0.6640731640731641,
+      "unmet": 0,
+      "meanWaitH": 12.557090312087164,
+      "vanKm": 6486.55938309129
+     }
+    },
+    {
+     "label": "Road / straight-line distance",
+     "low": 1.15,
+     "high": 1.5,
+     "lowRes": {
+      "devicesCollected": 6933.333333333333,
+      "participation": 0.665028665028665,
+      "unmet": 0,
+      "meanWaitH": 9.69996268069047,
+      "vanKm": 6208.843576728483
+     },
+     "highRes": {
+      "devicesCollected": 6891.666666666667,
+      "participation": 0.6612066612066612,
+      "unmet": 2.6666666666666665,
+      "meanWaitH": 16.75166056938212,
+      "vanKm": 6659.740404161832
+     }
+    },
+    {
+     "label": "Van speed (km/h)",
+     "low": 12,
+     "high": 25,
+     "lowRes": {
+      "devicesCollected": 6769.666666666667,
+      "participation": 0.6485121485121484,
+      "unmet": 36.333333333333336,
+      "meanWaitH": 21.35610795699147,
+      "vanKm": 4803.009396978828
+     },
+     "highRes": {
+      "devicesCollected": 6925.666666666667,
+      "participation": 0.6643461643461643,
+      "unmet": 0,
+      "meanWaitH": 7.613742080072586,
+      "vanKm": 7887.384266579605
+     }
+    },
+    {
+     "label": "Minutes per pickup",
+     "low": 4,
+     "high": 10,
+     "lowRes": {
+      "devicesCollected": 6924,
+      "participation": 0.6640731640731641,
+      "unmet": 0,
+      "meanWaitH": 9.180577823792726,
+      "vanKm": 7096.696479696419
+     },
+     "highRes": {
+      "devicesCollected": 6765.666666666667,
+      "participation": 0.6482391482391483,
+      "unmet": 38.333333333333336,
+      "meanWaitH": 20.530427487386472,
+      "vanKm": 5357.395265351887
+     }
+    },
+    {
+     "label": "Max stops per van trip",
+     "low": 6,
+     "high": 18,
+     "lowRes": {
+      "devicesCollected": 6808,
+      "participation": 0.6532896532896534,
+      "unmet": 26.333333333333332,
+      "meanWaitH": 21.481130795479498,
+      "vanKm": 6293.064950774169
+     },
+     "highRes": {
+      "devicesCollected": 6924,
+      "participation": 0.6640731640731641,
+      "unmet": 0,
+      "meanWaitH": 11.91068686358039,
+      "vanKm": 6454.372032913537
+     }
+    },
+    {
+     "label": "Household spread around PIN (km)",
+     "low": 0.8,
+     "high": 2,
+     "lowRes": {
+      "devicesCollected": 6943,
+      "participation": 0.6666666666666666,
+      "unmet": 0,
+      "meanWaitH": 10.417733328240027,
+      "vanKm": 6424.656914238917
+     },
+     "highRes": {
+      "devicesCollected": 6896,
+      "participation": 0.6621621621621622,
+      "unmet": 1,
+      "meanWaitH": 15.106452331318984,
+      "vanKm": 6722.749466442915
+     }
+    }
+   ],
+   "bootstrap": {
+    "devicesCollected": {
+     "p5": 5627,
+     "p50": 6918,
+     "p95": 7667
+    },
+    "participation": {
+     "p5": 0.6087764968389736,
+     "p50": 0.6406909788867562,
+     "p95": 0.6829602558245774
+    },
+    "unmet": {
+     "p5": 0,
+     "p50": 0,
+     "p95": 4
+    },
+    "meanWaitH": {
+     "p5": 8.890812214232767,
+     "p50": 10.859991043581848,
+     "p95": 16.791984872615014
+    },
+    "vanKm": {
+     "p5": 6390.322451851738,
+     "p50": 6635.312075539126,
+     "p95": 6892.723204642939
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Driver</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header><b>EcoTrace</b> · Driver app <span class="pill">pilot</span> <a href="/logout" style="float:right;color:#bbb">Sign out</a></header>
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="field inline">Van <select id="van"></select></label>
+        <button type="button" id="gps" class="btn primary">Share my GPS</button>
+      </div>
+      <p id="gps-status" class="muted small">Not sharing. On a non-https page, tap the map to set your position for testing.</p>
+      <div id="map" class="map tall"></div>
+    </section>
+    <section class="card">
+      <h2>My stops</h2><ol id="mine" class="list"></ol>
+      <h2>Open bookings</h2><ol id="open" class="list"></ol>
+    </section>
+  </main>
+  <script>
+  (function () {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    for (let i = 1; i <= 8; i++) { const o = document.createElement('option'); o.value = i; o.textContent = i; $('van').appendChild(o); }
+    $('van').value = localStorage.getItem('ecotrace-van') || '1';
+    $('van').onchange = () => { localStorage.setItem('ecotrace-van', $('van').value); render(); };
+    const van = () => +$('van').value;
+    let bookings = new Map(), me = null, meMarker = null, watch = null, lastSent = 0;
+    const markers = new Map();
+
+    const map = new maplibregl.Map({ container: 'map', style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json', center: [78.9, 22.5], zoom: 4 });
+    fetch('data/anchors.json').then(r => r.ok ? r.json() : null).then(j => {
+      if (j && j.anchors && j.anchors.length) map.jumpTo({ center: [j.anchors[0].lon, j.anchors[0].lat], zoom: 12 });
+    }).catch(() => {});
+
+    async function api(method, path, body) {
+      const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      if (r.status === 401) { location.href = '/login?next=' + encodeURIComponent(location.pathname); throw new Error('sign-in required'); }
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
+    }
+    async function sendPos(lon, lat, heading) {
+      me = { lon, lat };
+      if (!meMarker) { const el = document.createElement('div'); el.className = 'me'; meMarker = new maplibregl.Marker({ element: el }).setLngLat([lon, lat]).addTo(map); }
+      else meMarker.setLngLat([lon, lat]);
+      if (Date.now() - lastSent < 4000) return;
+      lastSent = Date.now();
+      try { await api('POST', `/api/vans/${van()}/position`, { lat, lon, heading: heading || 0 }); $('gps-status').textContent = `Van ${van()} position sent ${new Date().toLocaleTimeString()}`; }
+      catch (e) { $('gps-status').textContent = 'Could not send position: ' + e.message; }
+    }
+    map.on('click', e => { lastSent = 0; sendPos(e.lngLat.lng, e.lngLat.lat); });
+    $('gps').onclick = () => {
+      if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; $('gps').textContent = 'Share my GPS'; $('gps-status').textContent = 'Stopped sharing.'; return; }
+      if (!navigator.geolocation || !window.isSecureContext) { $('gps-status').textContent = 'GPS needs https or localhost. Tap the map to set your position instead.'; return; }
+      watch = navigator.geolocation.watchPosition(p => sendPos(p.coords.longitude, p.coords.latitude, p.coords.heading),
+        e => { $('gps-status').textContent = 'GPS error: ' + e.message; }, { enableHighAccuracy: true, maximumAge: 5000 });
+      $('gps').textContent = 'Stop sharing';
+    };
+
+    function item(b, actions) {
+      const li = document.createElement('li');
+      const n = Object.values(b.devices).reduce((a, v) => a + v, 0);
+      const t = document.createElement('div');
+      t.textContent = `${b.id} · ${n} device(s)${b.dataDeletion ? ' · data deletion' : ''}${b.slot !== 'any' ? ' · ' + b.slot : ''}`;
+      const sub = document.createElement('div'); sub.className = 'muted small';
+      sub.textContent = (b.note ? b.note + ' · ' : '') + (me ? (dist(me, b)).toFixed(1) + ' km away' : '');
+      const row = document.createElement('div'); row.className = 'row';
+      for (const [label, fn, cls] of actions) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ' + (cls || ''); bt.textContent = label; bt.onclick = fn; row.appendChild(bt); }
+      const nav = document.createElement('a'); nav.className = 'btn'; nav.textContent = 'Navigate'; nav.target = '_blank'; nav.rel = 'noopener';
+      nav.href = `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}`; row.appendChild(nav);
+      li.append(t, sub, row);
+      li.onmouseenter = () => map.easeTo({ center: [b.lon, b.lat] });
+      return li;
+    }
+    const dist = (a, b) => Math.hypot((a.lon - b.lon) * 111.32 * Math.cos(a.lat * Math.PI / 180), (a.lat - b.lat) * 110.574);
+    const patch = (b, body) => api('PATCH', '/api/bookings/' + b.id, body).catch(e => alert(e.message));
+    function render() {
+      const mine = $('mine'), open = $('open'); mine.textContent = ''; open.textContent = '';
+      for (const b of bookings.values()) {
+        if (b.status === 'assigned' && b.van === van() && b.assignedBy === 'driver') mine.appendChild(item(b, [['Collected', () => patch(b, { status: 'collected', van: van(), source: 'driver' }), 'primary']]));
+        else if (b.status === 'pending' || (b.status === 'assigned' && b.assignedBy === 'twin'))
+          open.appendChild(item(b, [['Take it', () => patch(b, { status: 'assigned', van: van(), source: 'driver' })]]));
+        let mk = markers.get(b.id);
+        const show = b.status === 'pending' || b.status === 'assigned';
+        if (show && !mk) { mk = new maplibregl.Marker({ color: b.status === 'pending' ? '#e76624' : '#338ced' }).setLngLat([b.lon, b.lat]).addTo(map); markers.set(b.id, mk); }
+        if (!show && mk) { mk.remove(); markers.delete(b.id); }
+      }
+      if (!mine.children.length) mine.innerHTML = '<li class="muted">No stops assigned to this van.</li>';
+      if (!open.children.length) open.innerHTML = '<li class="muted">No open bookings.</li>';
+    }
+    api('GET', '/api/bookings').then(list => { list.forEach(b => bookings.set(b.id, b)); render(); })
+      .catch(() => { $('gps-status').textContent = 'Server not reachable. Start it with: python twin/server.py'; });
+    const es = new EventSource('/api/stream');
+    es.addEventListener('booking', ev => { const b = JSON.parse(ev.data); bookings.set(b.id, b); markers.get(b.id) && (markers.get(b.id).remove(), markers.delete(b.id)); render(); });
+    es.addEventListener('reset', () => { bookings.clear(); markers.forEach(m => m.remove()); markers.clear(); render(); });
+  })();
+  </script>
+</body>
+</html>

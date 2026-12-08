@@ -1,0 +1,196 @@
+{
+ "inputs": {
+  "driver_wage_day": {
+   "value": 400,
+   "status": "CITED",
+   "note": "J&K minimum wage, semi-skilled (2022 notification)"
+  },
+  "helper_wage_day": {
+   "value": 311,
+   "status": "CITED",
+   "note": "J&K minimum wage, unskilled (2022 notification)"
+  },
+  "wage_multiplier": {
+   "value": 1.5,
+   "status": "ASSUMED",
+   "note": "pay above the statutory minimum for retention; also covers the unverified 2024 revision"
+  },
+  "vehicle_price": {
+   "value": 348448,
+   "status": "CITED",
+   "note": "Treo Zor delivery van, ex-showroom (indicative)"
+  },
+  "vehicle_life_days": {
+   "value": 1500,
+   "status": "ASSUMED",
+   "note": "5 years × 300 operating days, straight-line, no resale value, no financing cost"
+  },
+  "vehicle_fixed_day": {
+   "value": 150,
+   "status": "ASSUMED",
+   "note": "insurance, maintenance, parking, permits (₹/day)"
+  },
+  "energy_per_km": {
+   "value": 1.0,
+   "status": "ASSUMED",
+   "note": "electricity cost per km for an electric 3-wheeler (₹/km)"
+  },
+  "phone_misc_day": {
+   "value": 50,
+   "status": "ASSUMED",
+   "note": "driver phone/data, packing material, sundries (₹/day)"
+  },
+  "linehaul_per_kg": {
+   "value": 4.0,
+   "status": "ASSUMED",
+   "note": "aggregation + truck freight from Jammu to a registered recycler outside J&K (no recycler is registered in J&K per CPCB, 31 Oct 2025); ₹/kg — get freight quotes"
+  }
+ },
+ "sources": {
+  "wage": "J&K Labour & Employment Dept., S.O. 513 (Official Gazette, 12 Oct 2022), in force 17 Oct 2022: unskilled ₹311/day, semi-skilled ₹400/day. A 2024 revision is reported (News On AIR, 4 Feb 2026) but its rupee rates could not be verified.",
+  "vehicle": "Mahindra Treo Zor Delivery Van, ex-showroom ₹3,48,448 (DriveSpark listing, accessed 7 Dec 2026; indicative, city not stated). Payload 550 kg, range 125 km (Mahindra press release, 29 Oct 2020).",
+  "scrap_rate": "The Kabadiwala, Delhi rate card: 'E-waste: ₹20/kg' paid to households (accessed 7 Dec 2026; undated page)."
+ },
+ "daily_fixed_cost": 1498.7986666666666,
+ "daily_fixed_calc": "(400 + 311) × 1.5 wages + 348,448 ÷ 1500 vehicle + 150 vehicle running + 50 misc = ₹1,499/day",
+ "daily_fixed_cost_at_min_wage": 1143.2986666666666,
+ "base_model_run": {
+  "vans": 2,
+  "pScale": 1,
+  "served": 1288.3333333333333,
+  "doorDevices": 5698.666666666667,
+  "doorKg": 40768.400000000016,
+  "dropDevices": 1225.3333333333333,
+  "vanKm": 6486.55938309129,
+  "vanUtilisation": 0.9059217472316167,
+  "meanWaitH": 12.557090312087164,
+  "cancelled": 0,
+  "trips": 234.33333333333334,
+  "householdsWithDevices": 2442,
+  "participation": 0.6640731640731641,
+  "pickupsPerVanDay": 21.47222222222222,
+  "devicesPerPickup": 4.423285899094438,
+  "kgPerPickup": 31.64429495472188,
+  "kmPerPickup": 5.0348455754913
+ },
+ "grid": [
+  {
+   "pickups_day": 10,
+   "kg_per_pickup": 5,
+   "breakeven_margin_per_kg": 34.98294244843159,
+   "kg_per_day": 50
+  },
+  {
+   "pickups_day": 10,
+   "kg_per_pickup": 10,
+   "breakeven_margin_per_kg": 19.491471224215793,
+   "kg_per_day": 100
+  },
+  {
+   "pickups_day": 10,
+   "kg_per_pickup": 20,
+   "breakeven_margin_per_kg": 11.745735612107897,
+   "kg_per_day": 200
+  },
+  {
+   "pickups_day": 10,
+   "kg_per_pickup": 31.6,
+   "breakeven_margin_per_kg": 8.902364311460694,
+   "kg_per_day": 316.0
+  },
+  {
+   "pickups_day": 15,
+   "kg_per_pickup": 5,
+   "breakeven_margin_per_kg": 24.99095133732048,
+   "kg_per_day": 75
+  },
+  {
+   "pickups_day": 15,
+   "kg_per_pickup": 10,
+   "breakeven_margin_per_kg": 14.49547566866024,
+   "kg_per_day": 150
+  },
+  {
+   "pickups_day": 15,
+   "kg_per_pickup": 20,
+   "breakeven_margin_per_kg": 9.24773783433012,
+   "kg_per_day": 300
+  },
+  {
+   "pickups_day": 15,
+   "kg_per_pickup": 31.6,
+   "breakeven_margin_per_kg": 7.3213530597026075,
+   "kg_per_day": 474.0
+  },
+  {
+   "pickups_day": 21.5,
+   "kg_per_pickup": 5,
+   "breakeven_margin_per_kg": 18.949282293392834,
+   "kg_per_day": 107.5
+  },
+  {
+   "pickups_day": 21.5,
+   "kg_per_pickup": 10,
+   "breakeven_margin_per_kg": 11.474641146696417,
+   "kg_per_day": 215.0
+  },
+  {
+   "pickups_day": 21.5,
+   "kg_per_pickup": 20,
+   "breakeven_margin_per_kg": 7.737320573348208,
+   "kg_per_day": 430.0
+  },
+  {
+   "pickups_day": 21.5,
+   "kg_per_pickup": 31.6,
+   "breakeven_margin_per_kg": 6.365392767941904,
+   "kg_per_day": 679.4
+  },
+  {
+   "pickups_day": 30,
+   "kg_per_pickup": 5,
+   "breakeven_margin_per_kg": 14.998960226209372,
+   "kg_per_day": 150
+  },
+  {
+   "pickups_day": 30,
+   "kg_per_pickup": 10,
+   "breakeven_margin_per_kg": 9.499480113104685,
+   "kg_per_day": 300
+  },
+  {
+   "pickups_day": 30,
+   "kg_per_pickup": 20,
+   "breakeven_margin_per_kg": 6.749740056552342,
+   "kg_per_day": 600
+  },
+  {
+   "pickups_day": 30,
+   "kg_per_pickup": 31.6,
+   "breakeven_margin_per_kg": 5.740341807944521,
+   "kg_per_day": 948.0
+  }
+ ],
+ "km_per_pickup_used": 5.0348455754913,
+ "breakeven_formula": "m* = (F + e × d × P) ÷ (P × w) + h, where F = daily fixed cost, e = energy ₹/km, d = km per pickup, P = pickups per van-day, w = kg per pickup, h = line-haul ₹/kg",
+ "headline": {
+  "base": {
+   "pickups_day": 21.47222222222222,
+   "kg_per_pickup": 31.64429495472188,
+   "km_per_pickup": 5.0348455754913,
+   "margin": 6.364931647626378
+  },
+  "pessimistic": {
+   "pickups_day": 11.16111111111111,
+   "kg_per_pickup": 10,
+   "km_per_pickup": 9.217510841045602,
+   "margin": 18.350509670465932
+  }
+ },
+ "pilot_90d_one_van": {
+  "operating_days": 74,
+  "crew_vehicle_misc": 110911.10133333332,
+  "vehicle_purchase_if_bought": 348448,
+  "calc": "₹1,499/day × 74 operating days (300 of 365 days)"
+ }
+}

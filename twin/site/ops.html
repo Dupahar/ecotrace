@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Ops console</title>
+  <meta name="theme-color" content="#1E1B3A">
+  <link rel="icon" href="/site/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/site/site.css">
+</head>
+<body class="app">
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="/ops"><span class="logo-dot"></span>EcoTrace</a><span class="pill lime">Ops</span>
+    <div class="who">
+      <a href="/twin/" target="_blank" rel="noopener">Digital twin ↗</a>
+      <a href="/poc/" target="_blank" rel="noopener">Survey dashboard ↗</a>
+      <span id="conn">○</span><span id="who"></span>
+      <button class="btn small" type="button" id="pw-btn" style="box-shadow:none">Password</button>
+      <a href="/logout">Sign out</a>
+    </div>
+  </div></header>
+  <nav class="tabs"><div class="wrap" role="tablist">
+    <button role="tab" data-t="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-t="bookings" aria-selected="false">Bookings <span class="count" id="n-open" hidden>0</span></button>
+    <button role="tab" data-t="handover" aria-selected="false">Recycler hand-over <span class="count" id="n-await" hidden>0</span></button>
+    <button role="tab" data-t="audit" aria-selected="false">Audit log</button>
+    <button role="tab" data-t="team" aria-selected="false" id="tab-team" hidden>Team</button>
+  </div></nav>
+
+  <main class="page">
+    <section id="t-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="panel" id="ch-days"></div>
+        <div class="panel" id="ch-cats"></div>
+        <div class="panel" id="ch-areas"></div>
+        <div class="panel"><h3>Vans</h3><div id="vans-tbl"></div><h3 style="margin-top:18px" id="sys-h" hidden>System</h3><div id="sys"></div></div>
+      </div>
+      <p class="tiny muted" style="margin-top:12px">Weights are what crews recorded on the scale; bookings without a weight are counted in “devices” but not in “kg”. Areas use the nearest survey PIN-code centre within 4 km (approximate).</p>
+    </section>
+
+    <section id="t-bookings" hidden>
+      <div class="toolbar">
+        <div class="seg" id="f-status">
+          <button type="button" data-v="pending,assigned" aria-pressed="true">Open</button>
+          <button type="button" data-v="collected" aria-pressed="false">Collected</button>
+          <button type="button" data-v="handed_over" aria-pressed="false">With recycler</button>
+          <button type="button" data-v="cancelled" aria-pressed="false">Cancelled</button>
+          <button type="button" data-v="" aria-pressed="false">All</button>
+        </div>
+        <input id="f-q" type="search" placeholder="Search ID, area, record no., note" style="min-width:240px">
+        <select id="f-area"><option value="">All areas</option></select>
+        <label class="small"><input type="checkbox" id="f-wipe"> wipe pending only</label>
+        <span style="margin-left:auto" class="row"><a class="btn small" href="/api/export/bookings.csv">⬇ Export CSV</a></span>
+      </div>
+      <div class="grid3">
+        <div class="tablebox"><table class="data" id="tbl"><thead><tr><th>ID</th><th>Booked</th><th>Area</th><th>Items</th><th>Slot</th><th>Wipe</th><th>Status</th><th>Van</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="panel" style="padding:10px"><div id="omap" class="map tall"></div><p class="tiny muted" style="margin:8px 0 0">Coral = waiting · blue = assigned · square = live van GPS (last 15 min).</p></div>
+      </div>
+    </section>
+
+    <section id="t-handover" hidden>
+      <div class="grid3">
+        <div>
+          <div class="row between" style="margin-bottom:10px"><h3 style="margin:0">Collected, waiting for hand-over</h3><label class="small"><input type="checkbox" id="ho-all"> select all</label></div>
+          <div class="tablebox"><table class="data" id="ho-tbl"><thead><tr><th></th><th>ID</th><th>Collected</th><th>Items</th><th class="num">Kg</th><th>Wipe</th><th>Record</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <form class="panel" id="ho-form">
+          <h3>New hand-over manifest</h3>
+          <p class="small" id="ho-sum">Select collected bookings on the left.</p>
+          <label class="field">Recycler (name) <input id="ho-rec" required maxlength="120" placeholder="CPCB-registered recycler"></label>
+          <label class="field">Registration no. <span class="hint">As on the CPCB list / recycler's authorisation</span><input id="ho-reg" maxlength="60"></label>
+          <label class="field">Vehicle / transporter <input id="ho-veh" maxlength="40"></label>
+          <label class="field">Note <textarea id="ho-note" maxlength="300"></textarea></label>
+          <p class="err" id="ho-err"></p>
+          <button class="btn primary wide" type="submit" id="ho-ok" disabled>Create manifest &amp; mark handed over</button>
+          <p class="tiny muted" style="margin-top:8px">Bookings with a pending data wipe are flagged; the manifest records them as PENDING.</p>
+        </form>
+      </div>
+      <h3 style="margin-top:26px">Manifests</h3>
+      <div class="tablebox"><table class="data" id="mf-tbl"><thead><tr><th>Batch</th><th>Date</th><th>Recycler</th><th>Reg. no.</th><th class="num">Bookings</th><th class="num">Kg</th><th>By</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="t-audit" hidden>
+      <div class="toolbar"><input id="au-q" type="search" placeholder="Filter by user, action or booking"><button class="btn small" type="button" id="au-refresh">↻ Refresh</button></div>
+      <div class="tablebox"><table class="data" id="au-tbl"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="t-team" hidden>
+      <div class="grid3">
+        <div class="tablebox"><table class="data" id="tm-tbl"><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead><tbody></tbody></table></div>
+        <form class="panel" id="tm-form">
+          <h3>Add a staff account</h3>
+          <label class="field">Username <input id="tm-user" required pattern="[a-z0-9][a-z0-9._\-]{2,31}" autocapitalize="none" spellcheck="false"></label>
+          <label class="field">Role <select id="tm-role"><option value="driver">Driver</option><option value="dispatcher">Dispatcher</option><option value="admin">Admin</option></select></label>
+          <label class="field">Temporary password <span class="hint">At least 12 characters. Share it privately; they can change it after signing in.</span>
+            <input id="tm-pw" required minlength="12" autocomplete="new-password"></label>
+          <button class="btn small" type="button" id="tm-gen">Generate</button>
+          <p class="err" id="tm-err"></p>
+          <button class="btn primary wide" type="submit">Create account</button>
+        </form>
+      </div>
+      <div class="panel" style="margin-top:20px;border-color:var(--bad)">
+        <h3>Danger zone</h3>
+        <p class="small">Delete all bookings, manifests and van positions (staff accounts and the audit log are kept). Take a backup first.</p>
+        <button class="btn small" type="button" id="reset-btn">Delete all operational data…</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-collect"><form method="dialog">
+    <h3 id="dc-title">Mark collected</h3>
+    <label class="field">Weight (kg) <input id="dc-kg" type="number" min="0" max="2000" step="0.1"></label>
+    <label class="field" id="dc-wipe-box">Data wipe <select id="dc-wipe"><option value="">Not done yet</option></select></label>
+    <p class="err" id="dc-err"></p>
+    <div class="row end"><button class="btn ghost" value="cancel">Back</button><button class="btn primary" id="dc-ok" value="ok">Mark collected</button></div>
+  </form></dialog>
+  <dialog id="dlg-cancel"><form method="dialog">
+    <h3 id="dx-title">Cancel booking</h3>
+    <label class="field">Reason <span class="hint">Shown in the audit log, not to the resident.</span><input id="dx-reason" maxlength="200" required placeholder="e.g. outside service area"></label>
+    <p class="err" id="dx-err"></p>
+    <div class="row end"><button class="btn ghost" value="cancel">Back</button><button class="btn primary" id="dx-ok" value="ok">Cancel booking</button></div>
+  </form></dialog>
+  <dialog id="dlg-pw"><form method="dialog">
+    <h3>Change my password</h3>
+    <label class="field">Current password <input id="pw-cur" type="password" autocomplete="current-password"></label>
+    <label class="field">New password <span class="hint">At least 12 characters. You'll be signed out everywhere.</span><input id="pw-new" type="password" minlength="12" autocomplete="new-password"></label>
+    <p class="err" id="pw-err"></p>
+    <div class="row end"><button class="btn ghost" value="cancel">Back</button><button class="btn primary" id="pw-ok" value="ok">Change</button></div>
+  </form></dialog>
+
+  <script src="/site/common.js"></script>
+  <script src="/site/charts.js"></script>
+  <script src="/site/ops.js"></script>
+</body>
+</html>

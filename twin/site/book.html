@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Book a free e-waste pickup</title>
+  <meta name="theme-color" content="#1E1B3A">
+  <link rel="icon" href="/site/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/site/site.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap">
+    <a class="brand" href="/"><span class="logo-dot"></span>EcoTrace</a>
+    <div class="links"><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a class="btn small" href="#mine" id="nav-mine" hidden>My bookings</a></div>
+  </div></nav>
+
+  <main class="flow">
+    <!-- booking wizard -->
+    <section id="v-form">
+      <span class="pill lime">Free pickup · Jammu pilot</span>
+      <h1 style="font-size:clamp(28px,4.4vw,44px);margin-top:12px">Book a <span class="hl">doorstep pickup</span></h1>
+      <div class="progress" aria-hidden="true"><span id="p1" class="on"></span><span id="p2"></span><span id="p3"></span></div>
+
+      <div id="step1" class="card">
+        <h3>1 · Where should we come?</h3>
+        <p class="muted small">Tap the map to drop your pin, or use your location. Zoom in so the pin sits on your building.</p>
+        <div id="map" class="map"></div>
+        <div class="row" style="margin-top:10px"><button type="button" id="locate" class="btn small">📍 Use my location</button><span id="loc-status" class="small muted"></span></div>
+        <label class="field">Landmark or gate <span class="hint">Optional — helps the crew find you. Please no names or phone numbers.</span>
+          <input id="note" maxlength="200" placeholder="e.g. blue gate opposite the park"></label>
+        <div class="row end"><button type="button" class="btn primary" id="next1" disabled>Next: what are you handing in? →</button></div>
+      </div>
+
+      <div id="step2" class="card" hidden>
+        <h3>2 · What are you handing in?</h3>
+        <div id="devices" class="devgrid"></div>
+        <p class="small muted" id="dev-total" style="margin-top:10px">Nothing selected yet.</p>
+        <div class="row between"><button type="button" class="btn ghost" id="back2">← Back</button><button type="button" class="btn primary" id="next2" disabled>Next: time &amp; data wipe →</button></div>
+      </div>
+
+      <div id="step3" class="card" hidden>
+        <h3>3 · When, and should we wipe data?</h3>
+        <div class="slots" role="radiogroup" aria-label="Preferred time" id="slots"></div>
+        <label class="check"><input type="checkbox" id="dd">
+          <span><b>Wipe my data</b> — free. Our crew wipes or destroys the storage and your collection record shows the date and method.
+          <span class="small muted" style="display:block">Tip: sign out of accounts and factory-reset before we arrive, too.</span></span></label>
+        <div class="card flat" style="background:var(--paper)">
+          <b>Summary</b>
+          <p class="small" id="summary" style="margin:6px 0 0"></p>
+        </div>
+        <p class="small muted" style="margin-top:12px">We store only your pin, items, time slot and landmark — see our <a href="/privacy">privacy notice</a>.</p>
+        <p id="err" class="err" role="alert"></p>
+        <div class="row between"><button type="button" class="btn ghost" id="back3">← Back</button><button type="button" class="btn primary" id="submit">Confirm free pickup ✓</button></div>
+      </div>
+    </section>
+
+    <!-- tracking -->
+    <section id="v-track" hidden>
+      <div class="row between"><span class="pill" id="t-pill">Booking</span><a href="#mine" class="small">All my bookings</a></div>
+      <h1 style="font-size:clamp(26px,4vw,40px);margin-top:12px" id="t-title">Booked!</h1>
+      <ol class="timeline" id="timeline">
+        <li data-s="pending">Booked</li><li data-s="assigned">Van on the way</li><li data-s="collected">Collected</li><li data-s="handed_over">With recycler</li>
+      </ol>
+      <div class="card">
+        <p class="big" id="t-status" aria-live="polite"></p>
+        <p id="t-eta" hidden></p>
+        <div id="tmap" class="map" hidden></div>
+        <p class="small muted" id="t-items" style="margin-top:12px"></p>
+        <p class="small" id="t-wipe"></p>
+        <div class="row" style="margin-top:12px">
+          <a class="btn lime" id="t-cert" hidden target="_blank" rel="noopener">⬇ Download collection record (PDF)</a>
+          <button type="button" class="btn small" id="t-copy">🔗 Copy private link</button>
+          <button type="button" class="btn small" id="t-cancel" hidden>Cancel booking</button>
+        </div>
+        <p class="tiny muted" id="t-live" style="margin-top:12px"></p>
+      </div>
+      <p class="small muted" style="margin-top:16px">This booking is saved on this phone. The private link opens it anywhere — keep it to yourself.</p>
+      <div class="row"><a class="btn" href="/book" id="t-again">+ Book another pickup</a></div>
+    </section>
+
+    <!-- my bookings -->
+    <section id="v-mine" hidden>
+      <h1 style="font-size:clamp(26px,4vw,40px)">My <span class="hl">bookings</span></h1>
+      <p class="muted small">Saved on this device only.</p>
+      <div class="mybookings" id="mine-list"></div>
+      <div class="row" style="margin-top:18px"><a class="btn primary" href="/book">+ Book a pickup</a></div>
+    </section>
+  </main>
+
+  <dialog id="cancel-dlg">
+    <h3>Cancel this pickup?</h3><p class="muted">The crew won't come. You can always book again.</p>
+    <div class="row end"><button class="btn ghost" value="no" id="cancel-no">Keep it</button><button class="btn primary" id="cancel-yes">Yes, cancel</button></div>
+  </dialog>
+
+  <script src="/site/common.js"></script>
+  <script src="/site/book.js"></script>
+</body>
+</html>

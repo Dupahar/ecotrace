@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Verify a collection record</title>
+  <link rel="icon" href="/site/favicon.svg">
+  <link rel="stylesheet" href="/site/site.css">
+</head>
+<body>
+  <nav class="nav"><div class="wrap"><a class="brand" href="/"><span class="logo-dot"></span>EcoTrace</a>
+    <div class="links"><a class="btn primary small" href="/book">Book a pickup</a></div></div></nav>
+  <main class="flow">
+    <span class="pill sky">Record check</span>
+    <h1 style="font-size:clamp(28px,4.4vw,44px);margin-top:12px">Verify a <span class="hl">collection record</span></h1>
+    <p class="muted">Record numbers look like <span class="mono">ET-3FA9C2-7D1E09AB</span>. The last part is a signature: edited or invented numbers fail.</p>
+    <form class="card" id="f">
+      <label class="field">Record number <input id="c" name="c" autocomplete="off" spellcheck="false" required placeholder="ET-XXXXXX-XXXXXXXX"></label>
+      <button class="btn dark" type="submit">Verify</button>
+    </form>
+    <div id="out" style="margin-top:20px" aria-live="polite"></div>
+  </main>
+  <script src="/site/common.js"></script>
+  <script src="/site/verify.js"></script>
+</body>
+</html>

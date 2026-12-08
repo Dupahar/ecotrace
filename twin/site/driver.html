@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTrace · Driver</title>
+  <meta name="theme-color" content="#1E1B3A">
+  <link rel="icon" href="/site/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/site/site.css">
+</head>
+<body class="app">
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="/driver"><span class="logo-dot"></span>EcoTrace</a><span class="pill lime">Driver</span>
+    <div class="who"><span id="who"></span><span id="conn">○</span><a href="/logout">Sign out</a></div>
+  </div></header>
+  <main class="page" style="max-width:760px">
+    <div class="panel" style="margin-bottom:14px">
+      <div class="row between">
+        <label class="row" style="font-weight:800">Van <select id="van" style="font:inherit;padding:8px;border:2px solid var(--ink);border-radius:10px"></select></label>
+        <button type="button" id="gps" class="btn primary small">📡 Start sharing GPS</button>
+      </div>
+      <p id="gps-status" class="small muted" style="margin:8px 0 10px">GPS off. Residents see your van's position only for their own assigned pickup.</p>
+      <div id="map" class="map"></div>
+    </div>
+    <div class="tabs" style="border-radius:12px;border:2px solid var(--ink);margin-bottom:12px"><div class="wrap" role="tablist">
+      <button role="tab" aria-selected="true" data-t="mine">My stops <span class="count" id="c-mine">0</span></button>
+      <button role="tab" aria-selected="false" data-t="open">Open <span class="count" id="c-open">0</span></button>
+      <button role="tab" aria-selected="false" data-t="wipe">Wipes due <span class="count" id="c-wipe">0</span></button>
+      <button role="tab" aria-selected="false" data-t="done">Done today</button>
+    </div></div>
+    <ol class="list" id="list"></ol>
+  </main>
+
+  <dialog id="collect">
+    <form method="dialog" id="collect-form">
+      <h3 id="cl-title">Collect</h3>
+      <p class="small muted" id="cl-sub"></p>
+      <div id="cl-devices" class="devgrid" style="grid-template-columns:1fr"></div>
+      <label class="field">Weight (kg) <span class="hint">From the hanging scale. Leave empty only if there's no scale.</span>
+        <input id="cl-kg" type="number" min="0" max="2000" step="0.1" inputmode="decimal"></label>
+      <label class="field" id="cl-wipe-box">Data wipe <span class="hint">Resident asked for a wipe. Record it now if done at the door, or later from “Wipes due”.</span>
+        <select id="cl-wipe"><option value="">Not done yet — do it at the depot</option></select></label>
+      <p class="err" id="cl-err"></p>
+      <div class="row end"><button class="btn ghost" value="cancel" formnovalidate>Back</button><button class="btn primary" id="cl-ok" value="ok">✓ Mark collected</button></div>
+    </form>
+  </dialog>
+  <dialog id="wipe">
+    <form method="dialog">
+      <h3 id="wp-title">Record data wipe</h3>
+      <label class="field">Method <select id="wp-method"></select></label>
+      <p class="err" id="wp-err"></p>
+      <div class="row end"><button class="btn ghost" value="cancel">Back</button><button class="btn primary" id="wp-ok" value="ok">Record wipe</button></div>
+    </form>
+  </dialog>
+
+  <script src="/site/common.js"></script>
+  <script src="/site/driver.js"></script>
+</body>
+</html>

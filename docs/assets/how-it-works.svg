@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 400" width="1260" height="400" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#1E1B3A" fill-opacity=".09"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1E1B3A"/>
+    </marker>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#F2603C"/>
+    </marker>
+    <style>
+      .shadow { fill: #1E1B3A; }
+      .card { fill: #FFFFFF; stroke: #1E1B3A; stroke-width: 2.5; }
+      .t { fill: #1E1B3A; font-size: 16px; font-weight: 800; text-anchor: middle; }
+      .s { fill: #3A3660; font-size: 12.5px; text-anchor: middle; }
+      .n { fill: #1E1B3A; font-size: 12px; font-weight: 800; text-anchor: middle; }
+      .flow { fill: none; stroke: #1E1B3A; stroke-width: 2.2; marker-end: url(#arr); }
+      .lane { font-size: 13px; font-weight: 800; letter-spacing: 3px; fill: #1E1B3A; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1260" height="400" rx="18" fill="#FBF6EC"/>
+  <rect width="1260" height="400" rx="18" fill="url(#dots)"/>
+
+  <!-- lanes -->
+  <rect x="18" y="30" width="1224" height="140" rx="16" fill="#C8F169" fill-opacity=".22" stroke="#1E1B3A" stroke-opacity=".25" stroke-dasharray="5 5"/>
+  <rect x="18" y="230" width="1224" height="140" rx="16" fill="#B9E3FF" fill-opacity=".30" stroke="#1E1B3A" stroke-opacity=".25" stroke-dasharray="5 5"/>
+  <text class="lane" transform="translate(46 100) rotate(-90)">PLAN</text>
+  <text class="lane" transform="translate(46 300) rotate(-90)">OPERATE</text>
+
+  <!-- Row 1: PLAN -->
+  <g transform="translate(70 55)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#C8F169" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">1</text>
+    <text class="t" x="100" y="52">Household survey</text><text class="s" x="100" y="72">76 responses · 17 PIN codes</text>
+  </g>
+  <g transform="translate(306 55)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#C8F169" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">2</text>
+    <text class="t" x="100" y="52">Data pipeline</text><text class="s" x="100" y="72">clean · Wilson 95% CIs</text>
+  </g>
+  <g transform="translate(542 55)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12" style="fill:#C8F169"/>
+    <circle cx="22" cy="22" r="11" fill="#FFFFFF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">3</text>
+    <text class="t" x="100" y="52">Agent-based twin</text><text class="s" x="100" y="72">263,572 real buildings</text>
+  </g>
+  <g transform="translate(778 55)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#C8F169" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">4</text>
+    <text class="t" x="100" y="52">A | B scenarios</text><text class="s" x="100" y="72">matched random draws</text>
+  </g>
+  <g transform="translate(1014 55)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#C8F169" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">5</text>
+    <text class="t" x="100" y="52">Sensitivity</text><text class="s" x="100" y="72">tornado + survey bootstrap</text>
+  </g>
+  <path class="flow" d="M274 100 H302"/>
+  <path class="flow" d="M510 100 H538"/>
+  <path class="flow" d="M746 100 H774"/>
+  <path class="flow" d="M982 100 H1010"/>
+
+  <!-- Row 2: OPERATE -->
+  <g transform="translate(70 255)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#B9E3FF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">6</text>
+    <text class="t" x="100" y="52">Resident books</text><text class="s" x="100" y="72">pin · items · time slot</text>
+  </g>
+  <g transform="translate(306 255)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#B9E3FF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">7</text>
+    <text class="t" x="100" y="52">Ops console</text><text class="s" x="100" y="72">one click sends a van</text>
+  </g>
+  <g transform="translate(542 255)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12" style="fill:#B9E3FF"/>
+    <circle cx="22" cy="22" r="11" fill="#FFFFFF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">8</text>
+    <text class="t" x="100" y="52">Driver app</text><text class="s" x="100" y="72">GPS · collect · data wipe</text>
+  </g>
+  <g transform="translate(778 255)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#B9E3FF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">9</text>
+    <text class="t" x="100" y="52">Signed record</text><text class="s" x="100" y="72">HMAC · public /verify</text>
+  </g>
+  <g transform="translate(1014 255)">
+    <rect class="shadow" x="5" y="5" width="200" height="90" rx="12"/><rect class="card" width="200" height="90" rx="12"/>
+    <circle cx="22" cy="22" r="11" fill="#B9E3FF" stroke="#1E1B3A" stroke-width="2"/><text class="n" x="22" y="26">10</text>
+    <text class="t" x="100" y="52">Recycler manifest</text><text class="s" x="100" y="72">batched hand-over</text>
+  </g>
+  <path class="flow" d="M274 300 H302"/>
+  <path class="flow" d="M510 300 H538"/>
+  <path class="flow" d="M746 300 H774"/>
+  <path class="flow" d="M982 300 H1010"/>
+
+  <!-- live link between twin and the real service -->
+  <path d="M645 152 V250" fill="none" stroke="#F2603C" stroke-width="3" stroke-dasharray="7 5" marker-start="url(#arrC)" marker-end="url(#arrC)"/>
+  <g transform="translate(664 186)">
+    <rect width="384" height="30" rx="15" fill="#F2603C" stroke="#1E1B3A" stroke-width="2"/>
+    <text x="192" y="20" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIVE LINK · real bookings + van GPS stream into the twin</text>
+  </g>
+</svg>
